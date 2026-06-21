@@ -1,0 +1,50 @@
+class VaultsController < ApplicationController
+  before_action :set_vault, only: %i[show edit update destroy]
+
+  def index
+    @vaults = Vault.all
+  end
+
+  def show
+  end
+
+  def new
+    @vault = Vault.new
+  end
+
+  def edit
+  end
+
+  def create
+    @vault = Vault.new(vault_params)
+
+    if @vault.save
+      redirect_to @vault, notice: "Vault created"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @vault.update(vault_params)
+      redirect_to @vault, notice: "Vault updated", status: :see_other
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @vault.destroy!
+    redirect_to vaults_path, alert: "Vault destroyed", status: :see_other
+  end
+
+  private
+
+  def set_vault
+    @vault = Vault.find(params[:id])
+  end
+
+  def vault_params
+    params.require(:vault).permit(:name)
+  end
+end

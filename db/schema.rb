@@ -10,12 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_20_160539) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_21_084615) do
   create_table "passwords", force: :cascade do |t|
     t.string "app"
     t.string "link"
     t.string "password"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "vault_id"
+    t.index ["vault_id"], name: "index_passwords_on_vault_id"
   end
+
+  create_table "vaults", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "passwords", "vaults"
 end

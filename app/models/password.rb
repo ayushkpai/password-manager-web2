@@ -1,6 +1,7 @@
 class Password < ApplicationRecord
   encrypts :password
   validates :app, :link, :password, presence: true
+  belongs_to :vault
 
   before_save :normalize_link
 

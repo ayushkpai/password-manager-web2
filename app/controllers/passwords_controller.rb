@@ -51,14 +51,18 @@ class PasswordsController < ApplicationController
     end
   end
 
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_password
-      @password = Password.find(params.expect(:id))
-    end
+private
+  def set_password
+    @password = Password.find(params.expect(:id))
+  end
 
-    # Only allow a list of trusted parameters through.
-    def password_params
-      params.require(:password).permit(:app, :link, :username, :password)
-    end
+  def password_params
+    params.require(:password).permit(
+      :app,
+      :link,
+      :username,
+      :password,
+      :vault_id
+    )
+  end
 end

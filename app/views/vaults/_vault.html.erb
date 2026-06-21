@@ -1,0 +1,8 @@
+<div id="<%= dom_id(vault) %>">
+  <div class="p-5 rounded-2xl bg-[#171b22] border border-white/5 hover:bg-[#1c212b] transition">
+    <h2 class="text-white text-lg font-semibold"><%= vault.name %></h2>
+    <p class="text-slate-400 text-sm mt-1"><%= pluralize(vault.passwords.count, "password") %></p>
+
+    <div class="mt-3"><%= link_to "Open Vault", vault_path(vault), class: "text-indigo-400 hover:text-indigo-300 text-sm" %></div>
+  </div>
+</div>
