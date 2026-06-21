@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
-  resources :vaults
+  root "passwords#home"
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :passwords
+  resources :vaults
 end

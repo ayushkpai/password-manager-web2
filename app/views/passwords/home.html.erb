@@ -1,0 +1,23 @@
+<div class="mx-auto max-w-7xl px-6 py-10">
+
+  <h1 class="text-3xl font-semibold text-white mb-8">
+    Dashboard
+  </h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="p-5 rounded-2xl bg-[#171b22] text-white border border-white/5">
+      <div class="text-slate-400 text-sm">Vaults</div>
+      <div class="text-2xl font-bold"><%= Vault.count %></div>
+    </div>
+
+    <div class="p-5 rounded-2xl bg-[#171b22] text-white border border-white/5">
+      <div class="text-slate-400 text-sm">Passwords</div>
+      <div class="text-2xl font-bold"><%= Password.count %></div>
+    </div>
+
+    <div class="p-5 rounded-2xl bg-[#171b22] text-white border border-white/5">
+      <div class="text-slate-400 text-sm">Vaults Active</div>
+      <div class="text-2xl font-bold"><%= Vault.where.not(id: nil).count %></div>
+    </div>
+  </div>
+</div>

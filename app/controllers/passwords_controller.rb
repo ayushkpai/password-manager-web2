@@ -51,6 +51,9 @@ class PasswordsController < ApplicationController
     end
   end
 
+  def home
+  end
+
 private
   def set_password
     @password = Password.find(params.expect(:id))

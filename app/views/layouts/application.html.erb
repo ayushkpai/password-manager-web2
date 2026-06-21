@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Password Manager" %></title>
+    <title><%= content_for(:title) || "First Password" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -16,11 +16,13 @@
     <%= javascript_importmap_tags %>
   </head>
 
+  <%= render "layouts/header" %>
   <%= render "passwords/toast" %>
 
   <body class="min-h-screen bg-[#0f1115] text-white">
     <main class="container mx-auto mt-28 px-5 flex"><%= yield %></main>
   </body>
 
+  <%= render "layouts/footer" %>
   <%= render "shared/flash" %>
 </html>

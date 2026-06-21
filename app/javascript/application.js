@@ -88,3 +88,11 @@ document.addEventListener("turbo:load", () => {
     modal.classList.remove("flex")
   }
 })
+
+document.addEventListener("click", function (event) {
+  document.querySelectorAll("details[data-dropdown]").forEach((dropdown) => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.removeAttribute("open");
+    }
+  });
+});

@@ -1,0 +1,13 @@
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f14]/90 backdrop-blur-md border-b border-white/5">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <%= link_to root_path, class: "flex items-center gap-2" do %>
+        <%= image_tag "logo.png", class: "h-7 w-7 rounded-md" %>
+        <span class="text-white font-semibold text-sm">First Password</span>
+      <% end %>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-6 text-sm text-white/70"><%= render "header/navigation" %></nav>
+    <div class="flex items-center gap-3"><div class="relative inline-block"><details data-dropdown class="group"><%= render "header/dropdown" %></details></div></div>
+  </div>
+</header>
