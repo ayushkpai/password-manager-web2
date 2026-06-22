@@ -11,14 +11,14 @@
     <div class="flex items-center gap-2">
       <%= link_to edit_vault_path(@vault),
         class: "px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white transition" do %>
-        ✏️ Edit
+        <%= image_tag "edit.svg", class: "w-4 h-4 invert" %>
       <% end %>
 
       <%= button_to vault_path(@vault),
         method: :delete,
         data: { turbo_confirm: "Are you sure" },
         class: "px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-300 transition" do %>
-        🗑 Delete
+        <%= image_tag "delete.svg", class: "w-4 h-4 invert" %>
       <% end %>
     </div>
   </div>

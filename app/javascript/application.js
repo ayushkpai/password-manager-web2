@@ -1,41 +1,81 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 
-document.addEventListener("click", (e) => {
+/* =========================
+   EYE TOGGLE (SECURE FETCH VERSION)
+========================= */
+document.addEventListener("click", async (e) => {
   const btn = e.target.closest(".eye-btn")
   if (!btn) return
 
-  const field = btn.closest("div").querySelector(".password-field")
-  if (!field) return
+  const card = btn.closest(".password-card")
+  const field = card?.querySelector(".password-field")
+  const mask = field?.querySelector(".mask")
 
-  const mask = field.querySelector(".mask")
-  const password = field.dataset.password
+  if (!field || !mask) return
+
+  const id = field.dataset.id
   const visible = field.dataset.visible === "true"
 
-  if (!password) return
+  // HIDE PASSWORD
+  if (visible) {
+    field.dataset.visible = "false"
+    mask.textContent = "••••••••••••••"
+    return
+  }
 
-  mask.textContent = visible
-    ? "••••••••••••••"
-    : password
+  // SHOW PASSWORD (FETCH FROM SERVER)
+  try {
+    const res = await fetch(`/passwords/${id}/reveal`, {
+      headers: { Accept: "application/json" }
+    })
 
-  field.dataset.visible = (!visible).toString()
+    if (!res.ok) throw new Error("Failed request")
+
+    const data = await res.json()
+
+    field.dataset.visible = "true"
+    mask.textContent = data.password
+
+  } catch (err) {
+    console.error(err)
+    showToast("Failed to reveal", "✖")
+  }
 })
 
+
+/* =========================
+   COPY PASSWORD (SAFE OPTION: ALSO FETCH-BASED)
+========================= */
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest(".copy-btn")
   if (!btn) return
 
-  const text = btn.dataset.password
-  if (!text) return
+  const id = btn.dataset.id
+  if (!id) return
 
   try {
-    await navigator.clipboard.writeText(text)
+    const res = await fetch(`/passwords/${id}/reveal`, {
+      headers: { Accept: "application/json" }
+    })
+
+    if (!res.ok) throw new Error("Failed request")
+
+    const data = await res.json()
+
+    await navigator.clipboard.writeText(data.password)
     showToast("Copied!", "✔")
+
   } catch (err) {
+    console.error(err)
     showToast("Failed", "✖")
   }
 })
 
+
+/* =========================
+   TOAST
+========================= */
 function showToast(message, icon) {
   const toast = document.getElementById("toast")
   const text = document.getElementById("toast-text")
@@ -55,6 +95,10 @@ function showToast(message, icon) {
   }, 1200)
 }
 
+
+/* =========================
+   SEARCH FILTER
+========================= */
 document.addEventListener("input", (e) => {
   if (e.target.id !== "search") return
 
@@ -63,23 +107,34 @@ document.addEventListener("input", (e) => {
 
   cards.forEach((card) => {
     const text = card.innerText.toLowerCase()
-
     card.style.display = text.includes(query) ? "" : "none"
   })
 })
 
-function openModal() {
+
+/* =========================
+   MODAL CONTROL
+========================= */
+window.openModal = function () {
   const modal = document.getElementById("addPasswordModal")
+  if (!modal) return
+
   modal.classList.remove("hidden")
   modal.classList.add("flex")
 }
 
-function closeModal() {
+window.closeModal = function () {
   const modal = document.getElementById("addPasswordModal")
+  if (!modal) return
+
   modal.classList.add("hidden")
   modal.classList.remove("flex")
 }
 
+
+/* =========================
+   TURBO RESET
+========================= */
 document.addEventListener("turbo:load", () => {
   const modal = document.getElementById("addPasswordModal")
 
@@ -89,10 +144,14 @@ document.addEventListener("turbo:load", () => {
   }
 })
 
-document.addEventListener("click", function (event) {
+
+/* =========================
+   CLOSE DROPDOWN ON OUTSIDE CLICK
+========================= */
+document.addEventListener("click", (event) => {
   document.querySelectorAll("details[data-dropdown]").forEach((dropdown) => {
     if (!dropdown.contains(event.target)) {
-      dropdown.removeAttribute("open");
+      dropdown.removeAttribute("open")
     }
-  });
-});
+  })
+})

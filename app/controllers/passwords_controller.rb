@@ -1,7 +1,7 @@
 class PasswordsController < ApplicationController
-  before_action :set_password, only: %i[ edit update destroy ]
+  before_action :set_password, only: %i[edit update destroy]
 
-  # GET /passwords or /passwords.json
+  # GET /passwords
   def index
     @passwords = Password.all
   end
@@ -11,10 +11,11 @@ class PasswordsController < ApplicationController
     @password = Password.new
   end
 
-  # GET /passwords/1/edit
+  # GET /passwords/:id/edit
   def edit
   end
 
+  # POST /passwords
   def create
     @password = Password.new(password_params)
 
@@ -29,9 +30,8 @@ class PasswordsController < ApplicationController
     end
   end
 
+  # PATCH/PUT /passwords/:id
   def update
-    @password = Password.find(params[:id])
-
     if @password.update(password_params)
       respond_to do |format|
         format.html { redirect_to passwords_path, notice: "Password updated" }
@@ -41,7 +41,7 @@ class PasswordsController < ApplicationController
     end
   end
 
-  # DELETE /passwords/1 or /passwords/1.json
+  # DELETE /passwords/:id
   def destroy
     @password.destroy!
 
@@ -51,12 +51,25 @@ class PasswordsController < ApplicationController
     end
   end
 
+  # GET /passwords/home
   def home
   end
 
-private
+  # =========================
+  # SAFE REVEAL (FIXED)
+  # =========================
+  def reveal
+    password = Password.find(params[:id])
+
+    render json: {
+      password: password.password
+    }
+  end
+
+  private
+
   def set_password
-    @password = Password.find(params.expect(:id))
+    @password = Password.find(params[:id])
   end
 
   def password_params

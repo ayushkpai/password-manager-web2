@@ -1,11 +1,24 @@
-<ul class="flex gap-4 list-none">
-  <li>
-    <%= link_to "Passwords", passwords_path,
-      class: "inline-block bg-fuchsia-950 py-3 px-5 rounded-full hover:bg-fuchsia-700 hover:outline outline-offset-2" %>
-  </li>
+<nav class="w-full bg-[#0b0f14] border-b border-white/10">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="flex items-center justify-between h-14">
 
-  <li>
-    <%= link_to "Vaults", vaults_path,
-      class: "inline-block bg-fuchsia-950 py-3 px-5 rounded-full hover:bg-fuchsia-700 hover:outline outline-offset-2" %>
-  </li>
-</ul>
+      <ul class="flex items-stretch gap-8 text-sm h-full">
+
+        <% active = "text-fuchsia-500 border-b-2 border-fuchsia-900" %>
+        <% inactive = "text-fuchsia-900/60 hover:text-fuchsia-900 border-b-2 border-transparent" %>
+
+        <li class="h-full flex">
+          <%= link_to "Passwords", passwords_path,
+            class: "flex items-center h-full transition #{current_page?(passwords_path) ? active : inactive}" %>
+        </li>
+
+        <li class="h-full flex">
+          <%= link_to "Vaults", vaults_path,
+            class: "flex items-center h-full transition #{current_page?(vaults_path) ? active : inactive}" %>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
