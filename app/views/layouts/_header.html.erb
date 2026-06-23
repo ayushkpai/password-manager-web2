@@ -124,7 +124,15 @@ font-bold
 text-white
 ">
 
-<%= current_user.name.first.upcase %>
+<% avatars = {
+"default"=>"👤",
+"coder"=>"🧑‍💻",
+"fox"=>"🦊",
+"wolf"=>"🐺",
+"space"=>"🚀"
+} %>
+
+<%= avatars[current_user.avatar] || "👤" %>
 
 </div>
 
@@ -167,6 +175,11 @@ overflow-hidden
 <%= button_to logout_path,
 method: :delete,
 form_class:"w-full" do %>
+
+<%= link_to "⚙️ Settings",
+ edit_settings_path,
+ class: "block px-4 py-3 text-white rounded-xl hover:bg-white/10"
+%>
 
 <div class="
 px-4 py-3 rounded-xl

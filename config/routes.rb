@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "settings/edit"
+  get "settings/update"
   root "passwords#home"
   get "up" => "rails/health#show", as: :rails_health_check
 
@@ -12,5 +14,6 @@ Rails.application.routes.draw do
   post "/login", to: "sessions#create"
   delete "/logout", to: "sessions#destroy"
 
+  resource :settings, only: [ :edit, :update ]
   resources :vaults
 end
