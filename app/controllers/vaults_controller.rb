@@ -1,22 +1,23 @@
 class VaultsController < ApplicationController
+  before_action :require_signin
   before_action :set_vault, only: %i[show edit update destroy]
 
   def index
-    @vaults = Vault.all
+    @vaults = current_user.vaults
   end
 
   def show
   end
 
   def new
-    @vault = Vault.new
+    @vault = current_user.vaults.new
   end
 
   def edit
   end
 
   def create
-    @vault = Vault.new(vault_params)
+    @vault = current_user.vaults.new(vault_params)
 
     if @vault.save
       redirect_to @vault, notice: "Vault created"
@@ -41,7 +42,7 @@ class VaultsController < ApplicationController
   private
 
   def set_vault
-    @vault = Vault.find(params[:id])
+    @vault = current_user.vaults.find(params[:id])
   end
 
   def vault_params

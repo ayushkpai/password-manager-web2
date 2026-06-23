@@ -1,13 +1,206 @@
-<header class="fixed top-0 left-0 right-0 z-50 bg-[#0b0f14]/90 backdrop-blur-md border-b border-white/5">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-    <div class="flex items-center gap-4">
-      <%= link_to root_path, class: "flex items-center gap-2" do %>
-        <%= image_tag "logo.png", class: "h-7 w-7 rounded-md" %>
-        <span class="text-white font-semibold text-sm">First Password</span>
-      <% end %>
-    </div>
+<header class="
+  fixed top-0 left-0 right-0 z-50
+  bg-[#0b0f14]/90
+  backdrop-blur-xl
+  border-b border-white/5
+">
 
-    <nav class="hidden md:flex items-center gap-6 text-sm text-white/70"><%= render "header/navigation" %></nav>
-    <div class="flex items-center gap-3"><div class="relative inline-block"><details data-dropdown class="group"><%= render "header/dropdown" %></details></div></div>
-  </div>
+<div class="
+  relative mx-auto max-w-7xl
+  px-4 sm:px-6 lg:px-8
+  h-14 flex items-center justify-between
+">
+
+
+<!-- LOGO LEFT -->
+
+<div class="flex items-center">
+
+<%= link_to root_path,
+class:"flex items-center gap-2" do %>
+
+<%= image_tag "logo.png",
+class:"h-7 w-7 rounded-lg" %>
+
+<span class="text-white font-semibold text-sm">
+First Password
+</span>
+
+<% end %>
+
+</div>
+
+
+
+
+
+<!-- CENTER NAV -->
+
+<% if current_user %>
+
+<nav class="
+absolute left-1/2
+-translate-x-1/2
+
+hidden md:flex
+
+items-center gap-8
+
+text-sm
+text-white/60
+">
+
+<%= render "header/navigation" %>
+
+</nav>
+
+<% end %>
+
+
+
+
+
+<!-- RIGHT -->
+
+<div class="flex items-center gap-3">
+
+
+<% if current_user %>
+
+
+<div class="relative">
+
+<%= render "header/dropdown" %>
+
+</div>
+
+
+
+<div class="relative">
+
+
+<button
+onclick="toggleMenu()"
+class="
+flex items-center gap-3
+
+rounded-xl
+
+px-2.5 py-1.5
+
+bg-white/10
+border border-white/10
+
+hover:bg-white/20
+
+transition
+">
+
+
+<span class="
+hidden md:block
+text-[11px]
+text-white/80
+">
+
+<%= current_user.name.upcase %>
+
+</span>
+
+
+
+<div class="
+h-8 w-8
+rounded-full
+
+bg-linear-to-br
+from-violet-500
+
+flex items-center
+justify-center
+
+text-xs
+font-bold
+text-white
+">
+
+<%= current_user.name.first.upcase %>
+
+</div>
+
+
+</button>
+
+
+<div
+id="profileMenu"
+class="
+hidden absolute right-0 mt-3
+
+w-64 rounded-2xl
+
+bg-zinc-950/90
+backdrop-blur-2xl
+
+border border-white/10
+
+shadow-2xl
+overflow-hidden
+">
+
+
+<div class="p-4 border-b border-white/10">
+
+<p class="text-white font-medium">
+<%= current_user.name %>
+</p>
+
+<p class="text-xs text-white/50">
+<%= current_user.email %>
+</p>
+
+</div>
+
+
+<div class="p-2">
+
+<%= button_to logout_path,
+method: :delete,
+form_class:"w-full" do %>
+
+<div class="
+px-4 py-3 rounded-xl
+text-red-300
+hover:bg-red-500/10
+transition
+">
+
+🚪 Sign Out
+
+</div>
+
+<% end %>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<% else %>
+
+
+<%= render "header/offcanvas" %>
+
+
+<% end %>
+
+
+</div>
+
+
+</div>
+
 </header>

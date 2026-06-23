@@ -1,84 +1,117 @@
 class PasswordsController < ApplicationController
-  before_action :set_password, only: %i[edit update destroy]
+  before_action :require_signin, except: %i[home]
+  before_action :set_password, only: %i[edit update destroy reveal]
 
-  # GET /passwords
   def index
-    @passwords = Password.all
+    @passwords = current_user.passwords
   end
 
-  # GET /passwords/new
+
   def new
-    @password = Password.new
+    @password = current_user.passwords.new
   end
 
-  # GET /passwords/:id/edit
+
   def edit
   end
 
-  # POST /passwords
+
   def create
-    @password = Password.new(password_params)
+    @password = current_user.passwords.build(password_params)
+
+    if params[:password][:vault_id].present?
+      @password.vault = current_user.vaults.find(
+        params[:password][:vault_id]
+      )
+    end
 
     respond_to do |format|
       if @password.save
-        format.html { redirect_to passwords_path, notice: "Password created" }
-        format.json { render :show, status: :created, location: @password }
+
+        format.html do
+          redirect_to passwords_path,
+          notice: "Password created"
+        end
+
+        format.json do
+          render :show,
+          status: :created,
+          location: @password
+        end
+
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @password.errors, status: :unprocessable_entity }
+
+        format.html do
+          render :new,
+          status: :unprocessable_entity
+        end
+
+        format.json do
+          render json: @password.errors,
+          status: :unprocessable_entity
+        end
+
       end
     end
   end
 
-  # PATCH/PUT /passwords/:id
+
+
   def update
     if @password.update(password_params)
-      respond_to do |format|
-        format.html { redirect_to passwords_path, notice: "Password updated" }
-      end
+
+      redirect_to passwords_path,
+      notice: "Password updated"
+
     else
-      render :edit, status: :unprocessable_entity
+
+      render :edit,
+      status: :unprocessable_entity
+
     end
   end
 
-  # DELETE /passwords/:id
+
+
   def destroy
     @password.destroy!
 
-    respond_to do |format|
-      format.html { redirect_to passwords_path, alert: "Password destroyed", status: :see_other }
-      format.json { head :no_content }
-    end
+    redirect_to passwords_path,
+    alert: "Password destroyed",
+    status: :see_other
   end
 
-  # GET /passwords/home
+
+
   def home
   end
 
-  # =========================
-  # SAFE REVEAL (FIXED)
-  # =========================
-  def reveal
-    password = Password.find(params[:id])
 
+
+  def reveal
     render json: {
-      password: password.password
+      password: @password.password
     }
   end
 
+
+
   private
 
+
   def set_password
-    @password = Password.find(params[:id])
+    @password = current_user.passwords.find(params[:id])
   end
 
+
   def password_params
-    params.require(:password).permit(
-      :app,
-      :link,
-      :username,
-      :password,
-      :vault_id
-    )
+    params.require(:password)
+      .permit(
+        :app,
+        :link,
+        :username,
+        :password,
+        :vault_id
+      )
   end
 end

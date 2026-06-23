@@ -1,64 +1,96 @@
-<%= form_with model: password, class: "space-y-4" do |f| %>
+<%= form_with model: password, class: "space-y-5" do |f| %>
 
-  <% if password.errors.any? %>
-    <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-xl">
-      <h2 class="font-medium mb-2"><%= pluralize(password.errors.count, "error") %> prohibited this password from being saved:</h2>
+<% if password.errors.any? %>
 
-      <ul class="list-disc ml-5">
-        <% password.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<div class="
+rounded-2xl
+bg-red-500/10
+border border-red-500/20
+p-4
+text-red-300
+">
 
-  <div>
-    <%= f.label :app, class: "block text-sm font-medium text-white/70" %>
+<ul class="list-disc ml-5 text-sm">
 
-    <%= f.text_field :app,
-      class: "
-        w-full mt-1 px-4 py-3
-        rounded-xl
-        bg-[#0f131a]
-        border border-white/10
-        text-white
-        outline-none
-        focus:border-blue-500/50
-      "
-    %>
-  </div>
+<% password.errors.each do |error| %>
+<li><%= error.full_message %></li>
+<% end %>
 
-  <div>
-    <%= f.label :link, class: "block text-sm font-medium text-white/70" %>
+</ul>
 
-    <%= f.url_field :link,
-      class: "
-        w-full mt-1 px-4 py-3
-        rounded-xl
-        bg-[#0f131a]
-        border border-white/10
-        text-white
-        outline-none
-        focus:border-blue-500/50
-      "
-    %>
-  </div>
+</div>
 
-  <div>
-    <%= f.label :password, class: "block text-sm font-medium text-white/70" %>
+<% end %>
 
-    <%= f.password_field :password,
-      class: "
-        w-full mt-1 px-4 py-3
-        rounded-xl
-        bg-[#0f131a]
-        border border-white/10
-        text-white
-        outline-none
-        focus:border-blue-500/50
-      "
-    %>
-  </div>
+
+
+<div>
+
+<%= f.label :app,
+class:"block mb-2 text-sm font-medium text-zinc-300"
+%>
+
+
+<%= f.text_field :app,
+class:"
+w-full
+rounded-2xl
+bg-white/10
+border border-white/10
+px-4 py-3
+text-white
+outline-none
+"
+%>
+
+</div>
+
+
+
+<div>
+
+<%= f.label :link,
+class:"block mb-2 text-sm font-medium text-zinc-300"
+%>
+
+
+<%= f.text_field :link,
+class:"
+w-full
+rounded-2xl
+bg-white/10
+border border-white/10
+px-4 py-3
+text-white
+outline-none
+"
+%>
+
+</div>
+
+
+
+<div>
+
+<%= f.label :password,
+class:"block mb-2 text-sm font-medium text-zinc-300"
+%>
+
+
+<%= f.password_field :password,
+class:"
+w-full
+rounded-2xl
+bg-white/10
+border border-white/10
+px-4 py-3
+text-white
+outline-none
+"
+%>
+
+</div>
+
 
   <div>
     <%= f.label :vault_id, "Vault", class: "block text-sm font-medium text-white/70" %>
@@ -80,18 +112,20 @@
     %>
   </div>
 
-  <div class="pt-2">
-    <%= f.submit "Save Password",
-      class: "
-        w-full py-3
-        rounded-xl
-        bg-blue-600
-        hover:bg-blue-500
-        hover:outline
-        text-white
-        font-medium
-        transition
-      "
-    %>
-  </div>
+<%= f.submit "Save Password",
+class:"
+w-full
+py-3
+rounded-2xl
+bg-gradient-to-r
+from-violet-600
+to-fuchsia-600
+hover:outline
+text-white
+font-medium
+cursor-pointer
+"
+%>
+
+
 <% end %>

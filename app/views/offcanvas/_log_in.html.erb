@@ -1,0 +1,385 @@
+<div
+  id="authCanvas"
+  class="
+    fixed top-0 right-0 z-50
+    h-screen w-full max-w-md
+    translate-x-full
+    transition-transform duration-300 ease-in-out
+    bg-zinc-950/90
+    backdrop-blur-2xl
+    border-l border-white/10
+    shadow-2xl
+    overflow-y-auto
+  "
+>
+
+
+  <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+
+    <div>
+      <h2 class="text-xl font-semibold text-white">
+        Welcome
+      </h2>
+
+      <p class="text-sm text-zinc-400">
+        Access your password vault
+      </p>
+    </div>
+
+
+    <button
+      onclick="closeAuthCanvas()"
+      class="text-white text-3xl hover:text-zinc-300"
+    >
+      &times;
+    </button>
+
+  </div>
+
+
+
+
+
+  <div class="p-6">
+
+
+    <!-- TABS -->
+
+    <div class="mb-6 flex rounded-xl bg-white/10 p-1">
+
+
+      <button
+        id="signinTab"
+        onclick="showSignIn()"
+        class="
+          flex-1 rounded-lg py-2
+          text-sm font-medium
+          bg-white/20
+          text-white
+        "
+      >
+        Sign In
+      </button>
+
+
+
+      <button
+        id="signupTab"
+        onclick="showSignUp()"
+        class="
+          flex-1 rounded-lg py-2
+          text-sm font-medium
+          text-zinc-300
+        "
+      >
+        Sign Up
+      </button>
+
+
+    </div>
+
+
+
+
+
+    <!-- LOGIN -->
+
+    <div id="signinPanel">
+
+
+      <% if flash[:alert] %>
+        <%= flash[:alert] %>
+      <% end %>
+
+
+
+
+
+      <h3 class="text-white text-lg font-semibold mb-5">
+        Sign in to your account
+      </h3>
+
+
+
+
+      <%= form_with url: login_path,
+        class:"space-y-5" do |f| %>
+
+
+
+
+
+        <div>
+
+          <%= f.label :email,
+            class:"
+            block mb-2
+            text-sm
+            font-medium
+            text-zinc-300
+            "
+          %>
+
+
+          <%= f.email_field :email,
+            class:"
+            w-full
+            rounded-2xl
+            bg-white/10
+            backdrop-blur-xl
+            border border-white/10
+            px-4 py-3
+            text-white
+            outline-none
+            "
+          %>
+
+        </div>
+
+
+
+
+
+        <div>
+
+          <%= f.label :password,
+            class:"
+            block mb-2
+            text-sm
+            font-medium
+            text-zinc-300
+            "
+          %>
+
+
+          <%= f.password_field :password,
+            class:"
+            w-full
+            rounded-2xl
+            bg-white/10
+            border border-white/10
+            px-4 py-3
+            text-white
+            outline-none
+            "
+          %>
+
+
+        </div>
+
+
+
+
+
+        <%= f.submit "Sign In",
+          class:"
+          w-full
+          py-3
+          rounded-2xl
+          bg-gradient-to-r
+          from-violet-600
+          to-fuchsia-600
+          hover:outline
+          text-white
+          font-medium
+          shadow-lg
+          shadow-violet-500/20
+          cursor-pointer
+          "
+        %>
+
+
+
+      <% end %>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- SIGNUP -->
+
+
+    <div id="signupPanel" class="hidden">
+
+
+
+      <h3 class="text-white text-lg font-semibold mb-5">
+        Create account
+      </h3>
+
+
+
+
+
+      <%= form_with model: User.new,
+        url: signup_path,
+        class:"space-y-5" do |f| %>
+
+
+
+
+
+        <div>
+
+        <%= f.label :name,
+          "Full name",
+          class:"
+          block mb-2
+          text-sm
+          font-medium
+          text-zinc-300
+          "
+        %>
+
+
+        <%= f.text_field :name,
+          class:"
+          w-full
+          rounded-2xl
+          bg-white/10
+          border border-white/10
+          px-4 py-3
+          text-white
+          outline-none
+          "
+        %>
+
+
+        </div>
+
+
+
+
+
+        <div>
+
+        <%= f.label :email,
+          class:"
+          block mb-2
+          text-sm
+          font-medium
+          text-zinc-300
+          "
+        %>
+
+
+        <%= f.email_field :email,
+          class:"
+          w-full
+          rounded-2xl
+          bg-white/10
+          border border-white/10
+          px-4 py-3
+          text-white
+          outline-none
+          "
+        %>
+
+        </div>
+
+
+
+
+
+
+        <div>
+
+        <%= f.label :password,
+          class:"
+          block mb-2
+          text-sm
+          font-medium
+          text-zinc-300
+          "
+        %>
+
+
+        <%= f.password_field :password,
+          class:"
+          w-full
+          rounded-2xl
+          bg-white/10
+          border border-white/10
+          px-4 py-3
+          text-white
+          outline-none
+          "
+        %>
+
+
+        </div>
+
+
+
+
+
+
+        <div>
+
+        <%= f.label :password_confirmation,
+          "Confirm password",
+          class:"
+          block mb-2
+          text-sm
+          font-medium
+          text-zinc-300
+          "
+        %>
+
+
+        <%= f.password_field :password_confirmation,
+          class:"
+          w-full
+          rounded-2xl
+          bg-white/10
+          border border-white/10
+          px-4 py-3
+          text-white
+          outline-none
+          "
+        %>
+
+
+        </div>
+
+
+
+
+
+        <%= f.submit "Create Account",
+          class:"
+          w-full
+          py-3
+          rounded-2xl
+          bg-gradient-to-r
+          from-violet-600
+          to-fuchsia-600
+          hover:outline
+          text-white
+          font-medium
+          cursor-pointer
+          "
+        %>
+
+
+
+
+
+      <% end %>
+
+
+
+    </div>
+
+
+  </div>
+
+
+</div>

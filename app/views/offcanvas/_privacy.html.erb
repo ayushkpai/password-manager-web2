@@ -1,75 +1,210 @@
-<div id="privacyOffcanvas" class="fixed inset-y-0 right-0 z-50 w-full max-w-md transform translate-x-full transition-transform duration-300 ease-in-out bg-white/10 backdrop-blur-xl border-l border-white/20 shadow-2xl overflow-y-auto">
-  <div class="flex items-center justify-between p-5 border-b border-white/20">
-    <h5 class="text-xl font-semibold text-white">Privacy Policy</h5>
+<div
+  id="privacyOffcanvas"
+  class="
+    fixed top-0 right-0
+    z-50
+    h-screen
+    w-full max-w-md
+
+    translate-x-full
+    transition-transform duration-300 ease-in-out
+
+    bg-zinc-950/90
+    backdrop-blur-2xl
+
+    border-l border-white/10
+    shadow-2xl
+
+    overflow-y-auto
+  "
+>
+
+
+  <div class="flex items-center justify-between p-6 border-b border-white/10">
+
+    <div>
+      <h2 class="text-xl font-semibold text-white">
+        Privacy
+      </h2>
+
+      <p class="text-sm text-zinc-400">
+        How we handle your data
+      </p>
+    </div>
+
 
     <button
-      type="button"
-      onclick="closePrivacyOffcanvas()"
-      class="text-white hover:text-gray-300 text-2xl leading-none">
+      onclick="closeOffcanvas('privacyOffcanvas')"
+      class="
+        text-white
+        text-3xl
+        hover:text-zinc-300
+      "
+    >
       &times;
     </button>
+
   </div>
 
-  <div class="p-5 space-y-5 text-white">
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">📄 Privacy Policy</h6>
-      <p class="text-sm text-gray-200">
-        This application is a personal password manager designed to help users
-        securely store and manage login credentials.
+
+
+  <div class="p-6 space-y-4">
+
+
+
+    <div
+      class="
+      rounded-2xl
+      bg-white/10
+      backdrop-blur-xl
+      border border-white/10
+      p-4
+      "
+    >
+
+      <h3 class="text-white font-semibold mb-2">
+        📄 Privacy Policy
+      </h3>
+
+      <p class="text-sm text-zinc-300">
+        This password manager helps you store and manage
+        your credentials securely.
       </p>
+
     </div>
 
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">🔐 Data Storage</h6>
-      <p class="text-sm text-gray-200">
-        We store only the data you choose to save, such as website names,
-        usernames, and passwords. Your data is associated with your account
-        and is not shared with third parties.
+
+
+
+    <div
+      class="
+      rounded-2xl
+      bg-white/10
+      backdrop-blur-xl
+      border border-white/10
+      p-4
+      "
+    >
+
+      <h3 class="text-white font-semibold mb-2">
+        🔐 Data Storage
+      </h3>
+
+      <p class="text-sm text-zinc-300">
+        Your saved vault information belongs to your account
+        and is not shared.
       </p>
+
     </div>
 
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">🛡️ Security</h6>
-      <p class="text-sm text-gray-200">
-        Passwords are stored securely in the database. We recommend using
-        strong and unique passwords for better protection.
+
+
+
+    <div
+      class="
+      rounded-2xl
+      bg-white/10
+      backdrop-blur-xl
+      border border-white/10
+      p-4
+      "
+    >
+
+      <h3 class="text-white font-semibold mb-2">
+        🛡 Security
+      </h3>
+
+      <p class="text-sm text-zinc-300">
+        Always use strong passwords and keep your account secure.
       </p>
+
     </div>
 
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">👤 User Accounts</h6>
-      <p class="text-sm text-gray-200">
-        Your account is protected by authentication. Only you can access your
-        saved credentials after logging in.
+
+
+
+    <div
+      class="
+      rounded-2xl
+      bg-white/10
+      backdrop-blur-xl
+      border border-white/10
+      p-4
+      "
+    >
+
+      <h3 class="text-white font-semibold mb-2">
+        👤 Accounts
+      </h3>
+
+      <p class="text-sm text-zinc-300">
+        Only authenticated users can access their saved data.
       </p>
+
     </div>
 
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">🌐 Third Parties</h6>
-      <p class="text-sm text-gray-200">
-        We do not sell, trade, or share your personal data with any third-party
-        services.
+
+
+
+    <div
+      class="
+      rounded-2xl
+      bg-white/10
+      backdrop-blur-xl
+      border border-white/10
+      p-4
+      "
+    >
+
+      <h3 class="text-white font-semibold mb-2">
+        ⚠️ Disclaimer
+      </h3>
+
+      <p class="text-sm text-zinc-300">
+        No system can guarantee 100% security.
       </p>
+
     </div>
 
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">⚠️ Disclaimer</h6>
-      <p class="text-sm text-gray-200">
-        While we take security seriously, no system is 100% secure. Use this
-        app at your own discretion.
+
+
+
+    <div
+      class="
+      rounded-2xl
+      bg-white/10
+      backdrop-blur-xl
+      border border-white/10
+      p-4
+      "
+    >
+
+      <h3 class="text-white font-semibold mb-2">
+        📬 Contact
+      </h3>
+
+      <p class="text-sm text-zinc-300">
+
+        Report issues on
+
+        <a
+          href="https://github.com/ayushkpai/password-manager-web/issues/new"
+          target="_blank"
+          class="
+          text-violet-300
+          hover:text-violet-200
+          underline
+          "
+        >
+          GitHub
+        </a>
+
       </p>
+
     </div>
 
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">📬 Contact</h6>
-      <p class="text-sm text-gray-200">
-        If you have any questions about this app, please raise an issue in this
-        <a href="https://github.com/ayushkpai/password-manager-web/issues/new"
-           target="_blank"
-           class="text-blue-300 hover:text-blue-200 underline">
-          link
-        </a>.
-      </p>
-    </div>
+
+
   </div>
+
 </div>
