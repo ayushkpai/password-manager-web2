@@ -46,6 +46,6 @@ class VaultsController < ApplicationController
   end
 
   def vault_params
-    params.require(:vault).permit(:name)
+    params.require(:vault).permit(:name, :icon)
   end
 end
