@@ -1,5 +1,9 @@
 class Vault < ApplicationRecord
-  has_many :vaults, dependent: :destroy
-  has_many :passwords, dependent: :destroy
-  validates :name, presence: true
+  belongs_to :user
+
+  has_many :passwords,
+    dependent: :destroy
+
+  validates :name,
+    presence: true
 end

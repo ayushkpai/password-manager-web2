@@ -1,19 +1,79 @@
+<!-- TOAST -->
+
 <div
-    id="toast"
-    class="
-        fixed bottom-6 left-1/2 -translate-x-1/2
-        flex items-center gap-2
-        px-4 py-2
-        rounded-xl
-        bg-black/80
-        text-white text-sm
-        border border-white/10
-        backdrop-blur-md
-        opacity-0 translate-y-4
-        transition-all duration-200
-        pointer-events-none
-    "
-    >
-    <span id="toast-icon">✔</span>
-    <span id="toast-text">Copied!</span>
+id="toast"
+
+class="
+fixed
+bottom-6
+left-6
+z-[999]
+
+translate-x-10
+opacity-0
+
+transition-all
+duration-500
+ease-out
+
+pointer-events-none
+
+flex
+items-center
+gap-3
+
+rounded-2xl
+
+bg-zinc-900/90
+backdrop-blur-xl
+
+border
+border-white/10
+
+shadow-2xl
+
+px-5
+py-4
+"
+>
+
+
+<div
+id="toast-icon"
+
+class="
+h-8
+w-8
+
+rounded-full
+
+bg-violet-500/20
+
+flex
+items-center
+justify-center
+
+text-violet-300
+font-bold
+"
+>
+✓
+</div>
+
+
+
+<p
+id="toast-text"
+
+class="
+text-white
+text-sm
+font-medium
+"
+>
+Copied
+</p>
+
+
+
 </div>

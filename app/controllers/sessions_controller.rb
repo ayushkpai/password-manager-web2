@@ -4,7 +4,7 @@ class SessionsController < ApplicationController
 
     if user&.authenticate(params[:password])
       session[:user_id] = user.id
-      redirect_to root_path, notice: "Signed in"
+      redirect_to root_path, notice: "Hello, #{current_user.name}"
     else
       redirect_to root_path, alert: "Invalid email or password"
     end

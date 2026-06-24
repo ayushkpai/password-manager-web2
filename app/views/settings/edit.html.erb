@@ -1,227 +1,254 @@
-<div class="min-h-screen p-6">
+<div class="min-h-screen p-6 bg-[#070b12]">
 
   <div class="max-w-xl mx-auto">
 
     <div class="
       rounded-3xl
-      bg-white/10
-      backdrop-blur-xl
+      bg-white/[0.05]
+      backdrop-blur-2xl
       border border-white/10
       shadow-2xl
-      p-6
+      p-7
     ">
 
+      <!-- TITLE -->
       <h1 class="
         text-2xl
         font-semibold
         text-white
-        mb-6
+        mb-2
       ">
         Settings
       </h1>
 
+      <p class="text-sm text-white/40 mb-8">
+        Manage your account and security
+      </p>
 
+      <!-- ERRORS -->
       <% if @user.errors.any? %>
-
         <div class="
           rounded-2xl
           bg-red-500/10
           border border-red-500/20
           p-4
           text-red-300
-          mb-5
+          mb-6
         ">
-
-          <ul class="list-disc ml-5 text-sm">
-
+          <ul class="list-disc ml-5 text-sm space-y-1">
             <% @user.errors.each do |error| %>
-              <li>
-                <%= error.full_message %>
-              </li>
+              <li><%= error.full_message %></li>
             <% end %>
-
           </ul>
-
         </div>
-
       <% end %>
 
-
-
-      <%= form_with model: @user,
+      <%= form_with(
+        model: @user,
         url: settings_path,
         method: :patch,
-        class: "space-y-5" do |f| %>
+        class: "space-y-6"
+      ) do |f| %>
 
-
+        <!-- NAME -->
         <div>
-
-          <%= f.label :name,
-            class:"block mb-2 text-sm font-medium text-zinc-300"
-          %>
+          <label class="block mb-2 text-sm text-white/50">Name</label>
 
           <%= f.text_field :name,
+            placeholder:"Your name",
             class:"
-            w-full
-            rounded-2xl
-            bg-white/10
-            border border-white/10
-            px-4 py-3
-            text-white
-            outline-none
+              w-full
+              rounded-2xl
+              bg-white/[0.06]
+              px-4 py-3
+              text-white
+              placeholder-white/30
+              outline-none
+              border border-transparent
+              focus:border-violet-500/40
+              focus:ring-2
+              focus:ring-violet-500/20
+              transition
             "
           %>
-
         </div>
 
-
-
+        <!-- EMAIL -->
         <div>
-
-          <%= f.label :email,
-            class:"block mb-2 text-sm font-medium text-zinc-300"
-          %>
+          <label class="block mb-2 text-sm text-white/50">Email</label>
 
           <%= f.email_field :email,
+            placeholder:"Email address",
             class:"
-            w-full
-            rounded-2xl
-            bg-white/10
-            border border-white/10
-            px-4 py-3
-            text-white
-            outline-none
+              w-full
+              rounded-2xl
+              bg-white/[0.06]
+              px-4 py-3
+              text-white
+              placeholder-white/30
+              outline-none
+              border border-transparent
+              focus:border-violet-500/40
+              focus:ring-2
+              focus:ring-violet-500/20
+              transition
             "
           %>
-
         </div>
 
+        <!-- AVATAR -->
         <div>
+          <p class="text-sm text-white/50 mb-3">Profile image</p>
 
-<h3 class="text-white mb-3">
-Profile Image
-</h3>
+          <div class="grid grid-cols-5 gap-3">
 
+            <%
+              avatars = %w[
+                key keyboard lock shield search terminal code database folder gear
+                rocket star ghost cat dog fox wolf robot ninja samurai
+              ]
+            %>
 
-<div class="grid grid-cols-5 gap-3">
+            <% avatars.each do |avatar| %>
+              <label class="cursor-pointer group">
 
-<% {
-"👤"=>"default",
-"🧑‍💻"=>"coder",
-"🦊"=>"fox",
-"🐺"=>"wolf",
-"🚀"=>"space"
-}.each do |icon,value| %>
+                <%= f.radio_button :avatar,
+                  avatar,
+                  checked: current_user.avatar == avatar,
+                  class: "hidden peer"
+                %>
 
+                <div class="
+                  h-16 w-16
+                  rounded-2xl
+                  bg-white/[0.06]
+                  border border-white/10
+                  flex items-center justify-center
+                  overflow-hidden
+                  transition-all
+                  duration-200
+                  group-hover:bg-white/[0.10]
+                  group-hover:scale-105
+                  peer-checked:border-violet-500
+                  peer-checked:bg-violet-500/20
+                ">
 
-<label class="cursor-pointer">
+                  <%= image_tag(
+                    "https://api.dicebear.com/9.x/icons/svg?seed=#{avatar}",
+                    class:"h-10 w-10"
+                  ) %>
 
-<%= f.radio_button :avatar,
-value,
-class:"hidden peer"
-%>
+                </div>
 
+              </label>
+            <% end %>
 
-<div class="
-h-14
-w-14
-rounded-2xl
-bg-white/10
-border
-border-white/10
-flex
-items-center
-justify-center
-text-2xl
-peer-checked:border-violet-500
-peer-checked:bg-violet-500/20
-">
+          </div>
+        </div>
 
-<%= icon %>
-
-</div>
-
-</label>
-
-
-<% end %>
-
-</div>
-
-</div>
-
-
-
+        <!-- PASSWORD -->
         <div>
-
-          <%= f.label :password,
-            "New Password",
-            class:"block mb-2 text-sm font-medium text-zinc-300"
-          %>
-
+          <label class="block mb-2 text-sm text-white/50">New password</label>
 
           <%= f.password_field :password,
+            placeholder:"Optional",
             class:"
-            w-full
-            rounded-2xl
-            bg-white/10
-            border border-white/10
-            px-4 py-3
-            text-white
-            outline-none
+              w-full
+              rounded-2xl
+              bg-white/[0.06]
+              px-4 py-3
+              text-white
+              placeholder-white/30
+              outline-none
+              border border-transparent
+              focus:border-violet-500/40
+              focus:ring-2
+              focus:ring-violet-500/20
+              transition
             "
           %>
-
         </div>
 
-
-
+        <!-- CONFIRM -->
         <div>
-
-          <%= f.label :password_confirmation,
-            class:"block mb-2 text-sm font-medium text-zinc-300"
-          %>
-
+          <label class="block mb-2 text-sm text-white/50">Confirm password</label>
 
           <%= f.password_field :password_confirmation,
+            placeholder:"Confirm password",
             class:"
-            w-full
-            rounded-2xl
-            bg-white/10
-            border border-white/10
-            px-4 py-3
-            text-white
-            outline-none
+              w-full
+              rounded-2xl
+              bg-white/[0.06]
+              px-4 py-3
+              text-white
+              placeholder-white/30
+              outline-none
+              border border-transparent
+              focus:border-violet-500/40
+              focus:ring-2
+              focus:ring-violet-500/20
+              transition
             "
           %>
-
         </div>
 
-
-
-        <%= f.submit "Save Changes",
-
+        <!-- SUBMIT -->
+        <%= f.submit "Save changes",
           class:"
-          w-full
-          py-3
-          rounded-2xl
-          bg-gradient-to-r
-          from-violet-600
-          to-fuchsia-600
-          hover:outline
-          hover:opacity-90
-          text-white
-          font-medium
-          cursor-pointer
+            w-full
+            py-3
+            rounded-2xl
+            bg-gradient-to-r
+            from-violet-600
+            to-fuchsia-600
+            text-white
+            font-semibold
+            shadow-lg
+            shadow-violet-500/20
+            hover:scale-[1.02]
+            hover:opacity-90
+            transition
+            cursor-pointer
           "
         %>
 
-
       <% end %>
 
+<!-- DANGER ZONE -->
+
+<div class="
+mt-8
+pt-6
+
+border-t
+border-white/10
+">
+
+
+<%= button_to(
+  settings_path,
+  method: :delete,
+  data:{
+    turbo_confirm:"Are you sure"
+  },
+  class:"
+    w-full
+    py-3
+    rounded-2xl
+    bg-red-500/10
+    border border-red-500/20
+    text-red-300
+    font-medium
+    hover:bg-red-500/20
+    transition
+    cursor-pointer
+  "
+) do %>
+
+Delete account
+
+<% end %>
 
     </div>
-
   </div>
-
 </div>

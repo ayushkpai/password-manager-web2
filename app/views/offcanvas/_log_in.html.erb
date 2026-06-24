@@ -1,18 +1,22 @@
 <div
-  id="authCanvas"
-  class="
-    fixed top-0 right-0 z-50
-    h-screen w-full max-w-md
-    translate-x-full
-    transition-transform duration-300
-    bg-zinc-950/90
-    backdrop-blur-2xl
-    border-l border-white/10
-    shadow-2xl
-    overflow-y-auto
-  "
->
+id="authCanvas"
+class="
+fixed top-0 right-0 z-50
+h-screen w-full max-w-md
+translate-x-full
+transition-transform duration-300
 
+bg-[#070914]/95
+backdrop-blur-2xl
+
+border-l border-white/10
+shadow-2xl
+
+overflow-y-auto
+">
+
+
+<!-- HEADER -->
 
 <div class="
 flex items-center justify-between
@@ -23,26 +27,46 @@ border-b border-white/10
 
 <div>
 
-<h2 class="text-xl font-semibold text-white">
+<h2 class="
+text-xl font-semibold text-white
+">
 Welcome
 </h2>
 
-<p class="text-sm text-zinc-400">
-Access your password vault
+<p class="
+text-sm text-white/40
+">
+Secure password vault
 </p>
 
 </div>
 
 
+
 <button
 onclick="closeAuthCanvas()"
-class="text-white text-3xl"
->
-&times;
+
+class="
+h-10 w-10
+rounded-full
+
+bg-white/10
+
+text-white
+text-2xl
+
+hover:bg-white/20
+
+transition
+">
+
+×
+
 </button>
 
-
 </div>
+
+
 
 
 
@@ -52,44 +76,137 @@ class="text-white text-3xl"
 
 
 
+
+
+
+
 <!-- TABS -->
 
-<div class="
-mb-6
-flex
-rounded-xl
-bg-white/10
+<div
+class="
+mb-8
+
+relative
+
+grid
+grid-cols-2
+
+rounded-2xl
+
+bg-black/20
+
+border
+border-white/10
+
 p-1
+
+shadow-inner
 ">
 
 
+<!-- sliding glow -->
+
+<div
+id="tabGlow"
+
+class="
+absolute
+
+top-1
+left-1
+
+h-[calc(100%-8px)]
+
+w-[calc(50%-4px)]
+
+rounded-xl
+
+bg-linear-to-r
+from-violet-600
+to-fuchsia-600
+
+shadow-lg
+shadow-violet-500/30
+
+transition-all
+duration-300
+
+pointer-events-none
+">
+</div>
+
+
+
+
+
 <button
+
 id="signinTab"
+
 onclick="showSignIn()"
+
 class="
-flex-1
-rounded-lg
-py-2
-bg-white/20
+relative
+z-10
+
+py-3
+
+rounded-xl
+
+text-sm
+
+font-semibold
+
 text-white
-"
->
+
+transition-all
+duration-300
+
+hover:scale-[1.03]
+">
+
 Sign In
+
 </button>
+
+
+
 
 
 <button
+
 id="signupTab"
+
 onclick="showSignUp()"
+
 class="
-flex-1
-rounded-lg
-py-2
-text-zinc-300
-"
->
-Sign Up
+relative
+z-10
+
+py-3
+
+rounded-xl
+
+text-sm
+
+font-semibold
+
+text-white/50
+
+transition-all
+duration-300
+
+hover:text-white
+hover:scale-[1.03]
+">
+
+Create Account
+
 </button>
+
+
+</div>
+
 
 
 </div>
@@ -99,7 +216,13 @@ Sign Up
 
 
 
-<!-- LOGIN -->
+
+
+
+
+
+
+<!-- SIGN IN -->
 
 
 <div id="signinPanel">
@@ -107,70 +230,119 @@ Sign Up
 
 <h3 class="
 text-white
-text-lg
+text-xl
 font-semibold
 mb-5
 ">
+
 Sign in
+
 </h3>
 
 
 
+
 <%= form_with url: login_path,
-class:"space-y-5" do |f| %>
+class:"space-y-4" do |f| %>
 
 
-<div>
 
 <%= f.email_field :email,
+
 placeholder:"Email",
+
 class:"
 w-full
 rounded-2xl
-bg-white/10
-border border-white/10
-px-4 py-3
+
+bg-white/[0.06]
+
+px-4
+py-3
+
 text-white
+
+placeholder-white/30
+
+border-0
 outline-none
+ring-0
+
+focus:ring-2
+focus:ring-violet-500/40
 "
+
 %>
 
-</div>
 
 
 
-<div>
+
+
 
 <%= f.password_field :password,
+
 placeholder:"Password",
+
 class:"
 w-full
 rounded-2xl
-bg-white/10
-border border-white/10
-px-4 py-3
+
+bg-white/[0.06]
+
+px-4
+py-3
+
 text-white
+
+placeholder-white/30
+
+border-0
 outline-none
+ring-0
+
+focus:ring-2
+focus:ring-violet-500/40
 "
+
 %>
 
-</div>
+
+
+
 
 
 
 <%= f.submit "Sign In",
+
 class:"
 w-full
+
 py-3
+
 rounded-2xl
+
 bg-gradient-to-r
+
 from-violet-600
 to-fuchsia-600
+
 text-white
-font-medium
+
+font-semibold
+
+shadow-lg
+
 cursor-pointer
+
+hover:scale-[1.02]
+
+transition
 "
+
 %>
+
+
 
 
 <% end %>
@@ -187,7 +359,9 @@ cursor-pointer
 
 
 
-<!-- SIGNUP -->
+
+
+<!-- SIGN UP -->
 
 
 <div id="signupPanel" class="hidden">
@@ -196,201 +370,156 @@ cursor-pointer
 
 <h3 class="
 text-white
-text-lg
+text-xl
 font-semibold
 mb-5
 ">
+
 Create account
+
 </h3>
+
+
+
+
 
 
 
 <%= form_with model: User.new,
 url: signup_path,
-class:"space-y-5" do |f| %>
+class:"space-y-4" do |f| %>
 
 
 
-
-<!-- NAME -->
-
-<div>
-
-<%= f.label :name,
-"Full name",
-class:"text-zinc-300 text-sm"
-%>
 
 
 <%= f.text_field :name,
+
+placeholder:"Name",
+
 class:"
 w-full
 rounded-2xl
-bg-white/10
-border border-white/10
-px-4 py-3
+
+bg-white/[0.06]
+
+px-4
+py-3
+
 text-white
+
+placeholder-white/30
+
+border-0
+outline-none
+ring-0
+
+focus:ring-2
+focus:ring-violet-500/40
 "
+
 %>
 
 
-</div>
 
 
 
-
-
-
-<!-- EMAIL -->
-
-<div>
-
-<%= f.label :email,
-class:"text-zinc-300 text-sm"
-%>
 
 
 <%= f.email_field :email,
+
+placeholder:"Email",
+
 class:"
 w-full
 rounded-2xl
-bg-white/10
-border border-white/10
-px-4 py-3
+
+bg-white/[0.06]
+
+px-4
+py-3
+
 text-white
+
+placeholder-white/30
+
+border-0
+outline-none
+ring-0
+
+focus:ring-2
+focus:ring-violet-500/40
 "
-%>
 
-
-</div>
-
-
-
-
-
-
-<!-- AVATAR -->
-
-
-<div>
-
-
-<p class="text-white mb-3">
-Profile Image
-</p>
-
-
-
-<div class="
-grid
-grid-cols-5
-gap-3
-">
-
-
-<%
-{
-"👤"=>"default",
-"🧑‍💻"=>"coder",
-"🦊"=>"fox",
-"🐺"=>"wolf",
-"🚀"=>"space"
-}.each do |icon,value|
 %>
 
 
 
-<label class="cursor-pointer">
-
-
-<%= f.radio_button :avatar,
-value,
-checked:value=="default",
-class:"hidden peer"
-%>
-
-
-<div class="
-h-14
-w-14
-rounded-2xl
-bg-white/10
-border border-white/10
-flex
-items-center
-justify-center
-text-2xl
-peer-checked:border-violet-500
-peer-checked:bg-violet-500/20
-">
-
-<%= icon %>
-
-</div>
-
-
-</label>
 
 
 
-<% end %>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-<!-- PASSWORD -->
-
-
-<div>
 
 
 <%= f.password_field :password,
+
 placeholder:"Password",
+
 class:"
 w-full
 rounded-2xl
-bg-white/10
-border border-white/10
-px-4 py-3
+
+bg-white/[0.06]
+
+px-4
+py-3
+
 text-white
+
+placeholder-white/30
+
+border-0
+outline-none
+ring-0
+
+focus:ring-2
+focus:ring-violet-500/40
 "
+
 %>
 
 
-</div>
 
 
 
-
-
-<div>
 
 
 <%= f.password_field :password_confirmation,
+
 placeholder:"Confirm password",
+
 class:"
 w-full
 rounded-2xl
-bg-white/10
-border border-white/10
-px-4 py-3
+
+bg-white/[0.06]
+
+px-4
+py-3
+
 text-white
+
+placeholder-white/30
+
+border-0
+outline-none
+ring-0
+
+focus:ring-2
+focus:ring-violet-500/40
 "
+
 %>
 
-
-</div>
 
 
 
@@ -398,18 +527,32 @@ text-white
 
 
 <%= f.submit "Create Account",
+
 class:"
 w-full
+
 py-3
+
 rounded-2xl
+
 bg-gradient-to-r
+
 from-violet-600
 to-fuchsia-600
+
 text-white
-font-medium
+
+font-semibold
+
 cursor-pointer
+
+hover:scale-[1.02]
+
+transition
 "
+
 %>
+
 
 
 
@@ -418,15 +561,13 @@ cursor-pointer
 <% end %>
 
 
-
-
 </div>
 
 
 
 
 
-
 </div>
+
 
 </div>

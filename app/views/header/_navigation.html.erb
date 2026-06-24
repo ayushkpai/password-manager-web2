@@ -1,24 +1,68 @@
-<nav class="w-full bg-[#0b0f14] border-b border-white/10">
-  <div class="mx-auto max-w-7xl px-6">
-    <div class="flex items-center justify-between h-14">
+<% if current_user %>
 
-      <ul class="flex items-stretch gap-8 text-sm h-full">
+<nav class="
+hidden md:flex
 
-        <% active = "text-fuchsia-500 border-b-2 border-fuchsia-900" %>
-        <% inactive = "text-fuchsia-900/60 hover:text-fuchsia-900 border-b-2 border-transparent" %>
+items-center
 
-        <li class="h-full flex">
-          <%= link_to "Passwords", passwords_path,
-            class: "flex items-center h-full transition #{current_page?(passwords_path) ? active : inactive}" %>
-        </li>
+gap-1
 
-        <li class="h-full flex">
-          <%= link_to "Vaults", vaults_path,
-            class: "flex items-center h-full transition #{current_page?(vaults_path) ? active : inactive}" %>
-        </li>
+rounded-2xl
 
-      </ul>
+bg-white/4
 
-    </div>
-  </div>
+border border-white/10
+
+p-1
+
+">
+
+<%= link_to passwords_path,
+class:"flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition #{request.path.start_with?('/passwords') ? 'bg-white text-black shadow-lg' : 'text-white/60 hover:text-white hover:bg-white/10'}" do %>
+
+<div class="
+h-7 w-7
+rounded-lg
+bg-black/10
+flex
+items-center
+justify-center
+">
+
+🔑
+
+</div>
+
+Passwords
+
+<% end %>
+
+
+
+
+<%= link_to vaults_path,
+class:"flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition #{request.path.start_with?('/vaults') ? 'bg-white text-black shadow-lg' : 'text-white/60 hover:text-white hover:bg-white/10'}" do %>
+
+
+<div class="
+h-7 w-7
+rounded-lg
+bg-black/10
+flex
+items-center
+justify-center
+">
+
+📁
+
+</div>
+
+
+Vaults
+
+<% end %>
+
+
 </nav>
+
+<% end %>

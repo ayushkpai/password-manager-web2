@@ -11,181 +11,81 @@ const $ = (id) => document.getElementById(id)
 
 
 
-/* =========================
-   EYE TOGGLE
-========================= */
-
-document.addEventListener("click", async (e)=>{
-
-  const btn = e.target.closest(".eye-btn")
-  if(!btn) return
-
-
-  const card = btn.closest(".password-card")
-  const field = card?.querySelector(".password-field")
-  const mask = field?.querySelector(".mask")
-
-  if(!field || !mask) return
-
-
-  const id = field.dataset.id
-  const visible = field.dataset.visible === "true"
-
-
-  if(visible){
-
-    field.dataset.visible = "false"
-    mask.textContent = "••••••••••••••"
-
-    return
-  }
-
-
-  try{
-
-    const res = await fetch(
-      `/passwords/${id}/reveal`,
-      {
-        headers:{
-          Accept:"application/json"
-        }
-      }
-    )
-
-
-    if(!res.ok) throw Error()
-
-
-    const data = await res.json()
-
-
-    field.dataset.visible = "true"
-    mask.textContent = data.password
-
-
-  }catch{
-
-    showToast(
-      "Failed to reveal",
-      "✖"
-    )
-
-  }
-
-})
-
-
-
-
-
-/* =========================
-   COPY PASSWORD
-========================= */
-
-
-document.addEventListener("click", async(e)=>{
-
-
- const btn = e.target.closest(".copy-btn")
-
- if(!btn) return
-
-
- const id = btn.dataset.id
-
-
- try{
-
-
-  const res = await fetch(
-    `/passwords/${id}/reveal`,
-    {
-      headers:{
-        Accept:"application/json"
-      }
-    }
-  )
-
-
-  if(!res.ok) throw Error()
-
-
-  const data = await res.json()
-
-
-  await navigator.clipboard.writeText(
-    data.password
-  )
-
-
-  showToast(
-    "Copied!",
-    "✔"
-  )
-
-
- }catch{
-
-
-  showToast(
-    "Failed",
-    "✖"
-  )
-
- }
-
-
-})
-
-
-
-
-
 
 /* =========================
    TOAST
 ========================= */
 
 
-function showToast(message,icon){
+function showToast(message, icon="✔"){
 
 
- const toast = $("toast")
- const text = $("toast-text")
- const ic = $("toast-icon")
+  const toast = $("toast")
+  const text  = $("toast-text")
+  const ic    = $("toast-icon")
 
 
- if(!toast || !text || !ic) return
+  if(!toast || !text || !ic) return
 
 
- text.textContent = message
- ic.textContent = icon
+
+  text.textContent = message
+  ic.textContent = icon
 
 
- toast.classList.remove(
-  "opacity-0",
-  "translate-y-4"
- )
 
 
- toast.classList.add(
-  "opacity-100",
-  "translate-y-0"
- )
+  // show
 
-
- setTimeout(()=>{
-
-
-  toast.classList.add(
-   "opacity-0",
-   "translate-y-4"
+  toast.classList.remove(
+    "opacity-0",
+    "translate-y-4",
+    "translate-x-10"
   )
 
 
- },1200)
+  toast.classList.add(
+    "opacity-100",
+    "translate-y-0",
+    "translate-x-0"
+  )
+
+
+
+  clearTimeout(window.toastTimer)
+
+
+
+  window.toastTimer = setTimeout(()=>{
+
+
+    // hide
+
+
+    toast.classList.remove(
+      "opacity-100",
+      "translate-y-0",
+      "translate-x-0"
+    )
+
+
+    toast.classList.add(
+      "opacity-0",
+      "translate-y-4"
+    )
+
+
+  },1800)
+
+
 
 }
+
+
+window.showToast = showToast
+
+
+
 
 
 
@@ -194,7 +94,176 @@ function showToast(message,icon){
 
 
 /* =========================
-   SEARCH
+ COPY PASSWORD
+========================= */
+
+
+document.addEventListener(
+"click",
+async(e)=>{
+
+
+const btn=e.target.closest(".copy-btn")
+
+if(!btn)return
+
+
+
+try{
+
+
+const res=await fetch(
+`/passwords/${btn.dataset.id}/reveal`,
+{
+headers:{
+Accept:"application/json"
+}
+}
+)
+
+
+
+if(!res.ok) throw Error()
+
+
+
+const data=await res.json()
+
+
+
+await navigator.clipboard.writeText(
+data.password
+)
+
+
+
+showToast(
+"Password copied",
+"✓"
+)
+
+
+
+}catch{
+
+
+showToast(
+"Copy failed",
+"×"
+)
+
+
+}
+
+
+})
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+ PASSWORD EYE
+========================= */
+
+
+document.addEventListener(
+"click",
+async(e)=>{
+
+
+const btn=e.target.closest(".eye-btn")
+
+if(!btn)return
+
+
+
+const card=btn.closest(".password-card")
+
+const field=
+card?.querySelector(".password-field")
+
+
+const mask=
+field?.querySelector(".mask")
+
+
+
+if(!field)return
+
+
+
+if(field.dataset.visible==="true"){
+
+
+field.dataset.visible="false"
+
+mask.textContent="••••••••••••"
+
+return
+
+}
+
+
+
+try{
+
+
+const res=await fetch(
+`/passwords/${field.dataset.id}/reveal`,
+{
+headers:{
+Accept:"application/json"
+}
+}
+)
+
+
+
+if(!res.ok)throw Error()
+
+
+
+const data=await res.json()
+
+
+
+field.dataset.visible="true"
+
+mask.textContent=data.password
+
+
+
+}catch{
+
+
+showToast(
+"Failed",
+"×"
+)
+
+
+}
+
+
+})
+
+
+
+
+
+
+
+
+
+/* =========================
+ SEARCH
 ========================= */
 
 
@@ -203,30 +272,30 @@ document.addEventListener(
 (e)=>{
 
 
- if(e.target.id !== "search")
- return
+if(e.target.id!=="search")
+return
 
 
 
- const q =
- e.target.value.toLowerCase()
+const q=e.target.value.toLowerCase()
 
 
 
- document
- .querySelectorAll(".password-card")
- .forEach(card=>{
+document
+.querySelectorAll(".password-card")
+.forEach(card=>{
 
 
-  card.style.display =
-  card.innerText
-  .toLowerCase()
-  .includes(q)
-  ? ""
-  : "none"
+card.style.display =
+card.innerText
+.toLowerCase()
+.includes(q)
+?""
+:""
 
 
- })
+
+})
 
 
 })
@@ -237,43 +306,41 @@ document.addEventListener(
 
 
 
+
+
 /* =========================
-   MODAL
+ MODAL
 ========================= */
 
 
 window.openModal=function(){
 
 
- const modal=$("addPasswordModal")
+$("addPasswordModal")
+?.classList.remove("hidden")
 
 
- if(!modal) return
-
-
- modal.classList.remove("hidden")
- modal.classList.add("flex")
+$("addPasswordModal")
+?.classList.add("flex")
 
 
 }
-
 
 
 
 window.closeModal=function(){
 
 
- const modal=$("addPasswordModal")
+$("addPasswordModal")
+?.classList.add("hidden")
 
 
- if(!modal) return
-
-
- modal.classList.add("hidden")
- modal.classList.remove("flex")
+$("addPasswordModal")
+?.classList.remove("flex")
 
 
 }
+
 
 
 
@@ -283,37 +350,42 @@ window.closeModal=function(){
 
 
 /* =========================
-   OFFCANVAS SYSTEM
+ OFFCANVAS
 ========================= */
 
 
 function openOffcanvas(id){
 
 
- const canvas=$(id)
- const overlay=$("authOverlay")
+const canvas=$(id)
 
-
- if(!canvas) return
+const overlay=$("authOverlay")
 
 
 
- canvas.classList.remove(
-  "translate-x-full"
- )
+if(!canvas)return
 
 
- overlay?.classList.remove(
-  "hidden"
- )
+
+canvas.classList.remove(
+"translate-x-full"
+)
 
 
- document.body.classList.add(
-  "overflow-hidden"
- )
+
+overlay?.classList.remove(
+"hidden"
+)
+
+
+
+document.body.classList.add(
+"overflow-hidden"
+)
 
 
 }
+
 
 
 
@@ -321,67 +393,59 @@ function openOffcanvas(id){
 function closeOffcanvas(id){
 
 
- const canvas=$(id)
- const overlay=$("authOverlay")
+$(id)
+?.classList.add(
+"translate-x-full"
+)
 
 
- canvas?.classList.add(
-  "translate-x-full"
- )
+
+$("authOverlay")
+?.classList.add(
+"hidden"
+)
 
 
- overlay?.classList.add(
-  "hidden"
- )
 
-
- document.body.classList.remove(
-  "overflow-hidden"
- )
+document.body.classList.remove(
+"overflow-hidden"
+)
 
 
 }
 
 
 
-window.openOffcanvas = openOffcanvas
-window.closeOffcanvas = closeOffcanvas
-
-
-
-
-window.openAuthCanvas =
+window.openAuthCanvas=
 ()=>openOffcanvas("authCanvas")
 
 
-window.closeAuthCanvas =
+window.closeAuthCanvas=
 ()=>closeOffcanvas("authCanvas")
 
 
 
-window.openHelpCanvas =
+window.openHelpCanvas=
 ()=>openOffcanvas("helpOffcanvas")
 
 
-window.closeHelpCanvas =
+window.closeHelpCanvas=
 ()=>closeOffcanvas("helpOffcanvas")
 
 
-
-window.openSettingsCanvas =
+window.openSettingsCanvas=
 ()=>openOffcanvas("settingsOffcanvas")
 
 
-window.closeSettingsCanvas =
+window.closeSettingsCanvas=
 ()=>closeOffcanvas("settingsOffcanvas")
 
 
-
-window.openPrivacyOffcanvas =
+window.openPrivacyOffcanvas=
 ()=>openOffcanvas("privacyOffcanvas")
 
 
-window.closePrivacyOffcanvas =
+window.closePrivacyOffcanvas=
 ()=>closeOffcanvas("privacyOffcanvas")
 
 
@@ -392,117 +456,67 @@ window.closePrivacyOffcanvas =
 
 
 
-/* =========================
-   OVERLAY CLOSE
-========================= */
-
-
-document.addEventListener(
-"click",
-(e)=>{
-
-
- if(e.target.id !== "authOverlay")
- return
-
-
-
- [
-  "authCanvas",
-  "helpOffcanvas",
-  "settingsOffcanvas",
-  "privacyOffcanvas"
- ]
- .forEach(closeOffcanvas)
-
-
-
-})
-
-
-
-
-
-
-
 
 
 /* =========================
-   ESC CLOSE EVERYTHING
-========================= */
-
-
-document.addEventListener(
-"keydown",
-(e)=>{
-
-
- if(e.key !== "Escape")
- return
-
-
-
- [
-  "authCanvas",
-  "helpOffcanvas",
-  "settingsOffcanvas",
-  "privacyOffcanvas"
- ]
- .forEach(closeOffcanvas)
-
-
-
- $("profileMenu")
- ?.classList.add("hidden")
-
-
-
- $("addMenu")
- ?.classList.add("hidden")
-
-
-
-})
-
-
-
-
-
-
-
-
-
-/* =========================
-   AUTH TABS
+ AUTH TABS
 ========================= */
 
 
 window.showSignIn=function(){
 
 
- $("signinPanel")
- ?.classList.remove("hidden")
+
+$("signinPanel")
+?.classList.remove("hidden")
 
 
- $("signupPanel")
- ?.classList.add("hidden")
+$("signupPanel")
+?.classList.add("hidden")
 
 
 
- $("signinTab")
- ?.classList.add(
-  "bg-white/20",
-  "text-white"
- )
+
+$("tabGlow")
+?.classList.remove(
+"translate-x-full"
+)
 
 
- $("signupTab")
- ?.classList.remove(
-  "bg-white/20"
- )
+
+
+
+$("signinTab")
+?.classList.add(
+"text-white"
+)
+
+
+$("signinTab")
+?.classList.remove(
+"text-white/50"
+)
+
+
+
+
+
+$("signupTab")
+?.classList.remove(
+"text-white"
+)
+
+
+$("signupTab")
+?.classList.add(
+"text-white/50"
+)
 
 
 }
+
+
+
 
 
 
@@ -511,26 +525,51 @@ window.showSignIn=function(){
 window.showSignUp=function(){
 
 
- $("signupPanel")
- ?.classList.remove("hidden")
+
+$("signupPanel")
+?.classList.remove("hidden")
 
 
- $("signinPanel")
- ?.classList.add("hidden")
+$("signinPanel")
+?.classList.add("hidden")
 
 
 
- $("signupTab")
- ?.classList.add(
-  "bg-white/20",
-  "text-white"
- )
+
+$("tabGlow")
+?.classList.add(
+"translate-x-full"
+)
 
 
- $("signinTab")
- ?.classList.remove(
-  "bg-white/20"
- )
+
+
+
+$("signupTab")
+?.classList.add(
+"text-white"
+)
+
+
+$("signupTab")
+?.classList.remove(
+"text-white/50"
+)
+
+
+
+
+
+$("signinTab")
+?.classList.remove(
+"text-white"
+)
+
+
+$("signinTab")
+?.classList.add(
+"text-white/50"
+)
 
 
 }
@@ -544,14 +583,14 @@ window.showSignUp=function(){
 
 
 /* =========================
-   DROPDOWNS
+ DROPDOWNS
 ========================= */
 
 
 window.toggleMenu=function(){
 
- $("profileMenu")
- ?.classList.toggle("hidden")
+$("profileMenu")
+?.classList.toggle("hidden")
 
 }
 
@@ -559,10 +598,12 @@ window.toggleMenu=function(){
 
 window.toggleAddMenu=function(){
 
- $("addMenu")
- ?.classList.toggle("hidden")
+$("addMenu")
+?.classList.toggle("hidden")
 
 }
+
+
 
 
 
@@ -574,34 +615,35 @@ document.addEventListener(
 (e)=>{
 
 
- const profile=$("profileMenu")
- const add=$("addMenu")
+const menu=$("profileMenu")
+
+const add=$("addMenu")
 
 
 
- if(
- profile &&
- !e.target.closest("[onclick='toggleMenu()']")
- &&
- !profile.contains(e.target)
- ){
+if(
+menu &&
+!e.target.closest("button[onclick='toggleMenu()']")
+&&
+!menu.contains(e.target)
+){
 
-  profile.classList.add("hidden")
+menu.classList.add("hidden")
 
- }
+}
 
 
 
- if(
- add &&
- !e.target.closest("[onclick='toggleAddMenu()']")
- &&
- !add.contains(e.target)
- ){
+if(
+add &&
+!e.target.closest("button[onclick='toggleAddMenu()']")
+&&
+!add.contains(e.target)
+){
 
-  add.classList.add("hidden")
+add.classList.add("hidden")
 
- }
+}
 
 
 
@@ -614,8 +656,53 @@ document.addEventListener(
 
 
 
+
 /* =========================
-   TURBO RESET
+ ESC
+========================= */
+
+
+document.addEventListener(
+"keydown",
+(e)=>{
+
+
+if(e.key!=="Escape")
+return
+
+
+
+[
+"authCanvas",
+"helpOffcanvas",
+"settingsOffcanvas",
+"privacyOffcanvas"
+
+].forEach(closeOffcanvas)
+
+
+
+$("profileMenu")
+?.classList.add("hidden")
+
+
+$("addMenu")
+?.classList.add("hidden")
+
+
+})
+
+
+
+
+
+
+
+
+
+
+/* =========================
+ TURBO RESET
 ========================= */
 
 
@@ -624,27 +711,26 @@ document.addEventListener(
 ()=>{
 
 
- [
- "authCanvas",
- "helpOffcanvas",
- "settingsOffcanvas",
- "privacyOffcanvas"
- ]
- .forEach(id=>{
+[
+"authCanvas",
+"helpOffcanvas",
+"settingsOffcanvas",
+"privacyOffcanvas"
+
+].forEach(id=>{
 
 
-  $(id)
-  ?.classList.add(
-   "translate-x-full"
-  )
+$(id)
+?.classList.add(
+"translate-x-full"
+)
 
 
- })
+})
 
 
-
- $("addPasswordModal")
- ?.classList.add("hidden")
+$("addPasswordModal")
+?.classList.add("hidden")
 
 
 
