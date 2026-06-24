@@ -735,3 +735,32 @@ $("addPasswordModal")
 
 
 })
+
+document.addEventListener(
+"click",
+(e)=>{
+
+
+const avatar =
+e.target.closest(".avatar-choice")
+
+
+if(!avatar)
+return
+
+
+
+const remove =
+document.getElementById(
+"remove_avatar_image"
+)
+
+
+if(remove){
+
+remove.value="1"
+
+}
+
+
+})

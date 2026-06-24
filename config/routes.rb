@@ -1,8 +1,11 @@
 Rails.application.routes.draw do
-  get "settings/edit"
-  get "settings/update"
   root "passwords#home"
-  get "up" => "rails/health#show", as: :rails_health_check
+
+
+  get "up" => "rails/health#show",
+      as: :rails_health_check
+
+
 
   resources :passwords do
     member do
@@ -10,10 +13,30 @@ Rails.application.routes.draw do
     end
   end
 
-  post "/signup", to: "users#create"
-  post "/login", to: "sessions#create"
-  delete "/logout", to: "sessions#destroy"
 
-  resource :settings, only: [ :edit, :update ]
+
+  post "/signup",
+       to: "users#create"
+
+
+  post "/login",
+       to: "sessions#create"
+
+
+  delete "/logout",
+         to: "sessions#destroy"
+
+
+
+
+  resource :settings,
+    only: [
+      :edit,
+      :update,
+      :destroy
+    ]
+
+
+
   resources :vaults
 end
