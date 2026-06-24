@@ -3,6 +3,7 @@ id="authCanvas"
 class="
 fixed top-0 right-0 z-50
 h-screen w-full max-w-md
+
 translate-x-full
 transition-transform duration-300
 
@@ -10,10 +11,12 @@ bg-[#070914]/95
 backdrop-blur-2xl
 
 border-l border-white/10
+
 shadow-2xl
 
 overflow-y-auto
 ">
+
 
 
 <!-- HEADER -->
@@ -28,13 +31,16 @@ border-b border-white/10
 <div>
 
 <h2 class="
-text-xl font-semibold text-white
+text-xl
+font-semibold
+text-white
 ">
 Welcome
 </h2>
 
 <p class="
-text-sm text-white/40
+text-sm
+text-white/40
 ">
 Secure password vault
 </p>
@@ -47,7 +53,8 @@ Secure password vault
 onclick="closeAuthCanvas()"
 
 class="
-h-10 w-10
+h-10
+w-10
 rounded-full
 
 bg-white/10
@@ -64,6 +71,7 @@ transition
 
 </button>
 
+
 </div>
 
 
@@ -71,10 +79,13 @@ transition
 
 
 
+<!-- BODY -->
 
-<div class="p-6">
-
-
+<div class="
+p-6
+pt-8
+pb-12
+">
 
 
 
@@ -84,8 +95,6 @@ transition
 
 <div
 class="
-mb-8
-
 relative
 
 grid
@@ -93,18 +102,16 @@ grid-cols-2
 
 rounded-2xl
 
-bg-black/20
+bg-black/30
 
-border
-border-white/10
+border border-white/10
 
 p-1
 
-shadow-inner
+mb-8
 ">
 
 
-<!-- sliding glow -->
 
 <div
 id="tabGlow"
@@ -125,24 +132,17 @@ bg-linear-to-r
 from-violet-600
 to-fuchsia-600
 
-shadow-lg
-shadow-violet-500/30
+transition
 
-transition-all
 duration-300
-
-pointer-events-none
 ">
 </div>
 
 
 
 
-
 <button
-
 id="signinTab"
-
 onclick="showSignIn()"
 
 class="
@@ -153,16 +153,13 @@ py-3
 
 rounded-xl
 
-text-sm
+text-white
 
 font-semibold
 
-text-white
+w-full
 
-transition-all
-duration-300
-
-hover:scale-[1.03]
+transition
 ">
 
 Sign In
@@ -174,9 +171,7 @@ Sign In
 
 
 <button
-
 id="signupTab"
-
 onclick="showSignUp()"
 
 class="
@@ -187,17 +182,13 @@ py-3
 
 rounded-xl
 
-text-sm
+text-white/50
 
 font-semibold
 
-text-white/50
+w-full
 
-transition-all
-duration-300
-
-hover:text-white
-hover:scale-[1.03]
+transition
 ">
 
 Create Account
@@ -206,13 +197,6 @@ Create Account
 
 
 </div>
-
-
-
-</div>
-
-
-
 
 
 
@@ -225,14 +209,16 @@ Create Account
 <!-- SIGN IN -->
 
 
-<div id="signinPanel">
+<div
+id="signinPanel"
+class="space-y-5">
 
 
 <h3 class="
-text-white
 text-xl
 font-semibold
-mb-5
+text-white
+mb-6
 ">
 
 Sign in
@@ -243,9 +229,10 @@ Sign in
 
 
 <%= form_with url: login_path,
-class:"space-y-4" do |f| %>
+class:"space-y-5" do |f| %>
 
 
+<div>
 
 <%= f.email_field :email,
 
@@ -264,21 +251,25 @@ text-white
 
 placeholder-white/30
 
-border-0
 outline-none
-ring-0
 
 focus:ring-2
+
 focus:ring-violet-500/40
+
+transition
 "
 
 %>
 
+</div>
 
 
 
 
 
+
+<div>
 
 <%= f.password_field :password,
 
@@ -297,15 +288,18 @@ text-white
 
 placeholder-white/30
 
-border-0
 outline-none
-ring-0
 
 focus:ring-2
+
 focus:ring-violet-500/40
+
+transition
 "
 
 %>
+
+</div>
 
 
 
@@ -331,8 +325,6 @@ text-white
 
 font-semibold
 
-shadow-lg
-
 cursor-pointer
 
 hover:scale-[1.02]
@@ -341,8 +333,6 @@ transition
 "
 
 %>
-
-
 
 
 <% end %>
@@ -358,21 +348,23 @@ transition
 
 
 
-
-
-
 <!-- SIGN UP -->
 
 
-<div id="signupPanel" class="hidden">
+<div
+id="signupPanel"
 
+class="
+hidden
+space-y-5
+">
 
 
 <h3 class="
-text-white
 text-xl
 font-semibold
-mb-5
+text-white
+mb-6
 ">
 
 Create account
@@ -384,14 +376,17 @@ Create account
 
 
 
-
 <%= form_with model: User.new,
+
 url: signup_path,
-class:"space-y-4" do |f| %>
+
+class:"space-y-5" do |f| %>
 
 
 
 
+
+<div>
 
 <%= f.text_field :name,
 
@@ -410,21 +405,26 @@ text-white
 
 placeholder-white/30
 
-border-0
 outline-none
-ring-0
 
 focus:ring-2
+
 focus:ring-violet-500/40
+
+transition
 "
 
 %>
 
+</div>
 
 
 
 
 
+
+
+<div>
 
 <%= f.email_field :email,
 
@@ -443,22 +443,26 @@ text-white
 
 placeholder-white/30
 
-border-0
 outline-none
-ring-0
 
 focus:ring-2
+
 focus:ring-violet-500/40
+
+transition
 "
 
 %>
 
+</div>
 
 
 
 
 
 
+
+<div>
 
 <%= f.password_field :password,
 
@@ -477,21 +481,26 @@ text-white
 
 placeholder-white/30
 
-border-0
 outline-none
-ring-0
 
 focus:ring-2
+
 focus:ring-violet-500/40
+
+transition
 "
 
 %>
 
+</div>
 
 
 
 
 
+
+
+<div>
 
 <%= f.password_field :password_confirmation,
 
@@ -510,15 +519,19 @@ text-white
 
 placeholder-white/30
 
-border-0
 outline-none
-ring-0
 
 focus:ring-2
+
 focus:ring-violet-500/40
+
+transition
 "
 
 %>
+
+</div>
+
 
 
 
@@ -557,11 +570,12 @@ transition
 
 
 
-
 <% end %>
 
 
+
 </div>
+
 
 
 
