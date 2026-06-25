@@ -3,20 +3,14 @@ id="authCanvas"
 class="
 fixed top-0 right-0 z-50
 h-screen w-full max-w-md
-
 translate-x-full
 transition-transform duration-300
-
 bg-[#070914]/95
 backdrop-blur-2xl
-
 border-l border-white/10
-
 shadow-2xl
-
 overflow-y-auto
 ">
-
 
 
 <!-- HEADER -->
@@ -27,50 +21,30 @@ px-6 py-5
 border-b border-white/10
 ">
 
-
 <div>
 
-<h2 class="
-text-xl
-font-semibold
-text-white
-">
+<h2 class="text-xl font-semibold text-white">
 Welcome
 </h2>
 
-<p class="
-text-sm
-text-white/40
-">
+<p class="text-sm text-white/40">
 Secure password vault
 </p>
 
 </div>
 
 
-
 <button
 onclick="closeAuthCanvas()"
-
 class="
-h-10
-w-10
+h-10 w-10
 rounded-full
-
 bg-white/10
-
 text-white
 text-2xl
-
-hover:bg-white/20
-
-transition
 ">
-
 ×
-
 </button>
-
 
 </div>
 
@@ -78,14 +52,7 @@ transition
 
 
 
-
-<!-- BODY -->
-
-<div class="
-p-6
-pt-8
-pb-12
-">
+<div class="p-6">
 
 
 
@@ -96,44 +63,28 @@ pb-12
 <div
 class="
 relative
-
-grid
-grid-cols-2
-
+grid grid-cols-2
 rounded-2xl
-
 bg-black/30
-
 border border-white/10
-
 p-1
-
 mb-8
 ">
 
 
-
 <div
 id="tabGlow"
-
 class="
 absolute
-
 top-1
 left-1
-
 h-[calc(100%-8px)]
-
 w-[calc(50%-4px)]
-
 rounded-xl
-
 bg-linear-to-r
 from-violet-600
 to-fuchsia-600
-
-transition
-
+transition-all
 duration-300
 ">
 </div>
@@ -144,21 +95,12 @@ duration-300
 <button
 id="signinTab"
 onclick="showSignIn()"
-
 class="
-relative
-z-10
-
+relative z-10
 py-3
-
-rounded-xl
-
-text-white
-
-font-semibold
-
 w-full
-
+text-white
+font-semibold
 transition
 ">
 
@@ -173,21 +115,12 @@ Sign In
 <button
 id="signupTab"
 onclick="showSignUp()"
-
 class="
-relative
-z-10
-
+relative z-10
 py-3
-
-rounded-xl
-
-text-white/50
-
-font-semibold
-
 w-full
-
+text-white
+font-semibold
 transition
 ">
 
@@ -208,17 +141,15 @@ Create Account
 
 <!-- SIGN IN -->
 
-
 <div
 id="signinPanel"
 class="space-y-5">
 
 
 <h3 class="
-text-xl
+text-2xl
 font-semibold
 text-white
-mb-6
 ">
 
 Sign in
@@ -227,112 +158,57 @@ Sign in
 
 
 
-
 <%= form_with url: login_path,
-class:"space-y-5" do |f| %>
+class:"space-y-4" do |f| %>
 
-
-<div>
 
 <%= f.email_field :email,
-
 placeholder:"Email",
-
 class:"
 w-full
 rounded-2xl
-
-bg-white/[0.06]
-
+bg-white/10
 px-4
 py-3
-
 text-white
-
 placeholder-white/30
-
 outline-none
-
 focus:ring-2
-
-focus:ring-violet-500/40
-
-transition
-"
-
-%>
-
-</div>
+focus:ring-violet-500
+" %>
 
 
-
-
-
-
-<div>
 
 <%= f.password_field :password,
-
 placeholder:"Password",
-
 class:"
 w-full
 rounded-2xl
-
-bg-white/[0.06]
-
+bg-white/10
 px-4
 py-3
-
 text-white
-
 placeholder-white/30
-
 outline-none
-
 focus:ring-2
-
-focus:ring-violet-500/40
-
-transition
-"
-
-%>
-
-</div>
-
-
-
+focus:ring-violet-500
+" %>
 
 
 
 
 <%= f.submit "Sign In",
-
 class:"
 w-full
-
 py-3
-
 rounded-2xl
-
 bg-gradient-to-r
-
 from-violet-600
 to-fuchsia-600
-
 text-white
-
 font-semibold
-
 cursor-pointer
-
-hover:scale-[1.02]
-
-transition
-"
-
-%>
+" %>
 
 
 <% end %>
@@ -350,21 +226,15 @@ transition
 
 <!-- SIGN UP -->
 
-
 <div
 id="signupPanel"
-
-class="
-hidden
-space-y-5
-">
+class="hidden space-y-5">
 
 
 <h3 class="
-text-xl
+text-2xl
 font-semibold
 text-white
-mb-6
 ">
 
 Create account
@@ -374,165 +244,83 @@ Create account
 
 
 
-
-
 <%= form_with model: User.new,
-
 url: signup_path,
-
-class:"space-y-5" do |f| %>
-
+class:"space-y-4" do |f| %>
 
 
 
-
-<div>
 
 <%= f.text_field :name,
-
 placeholder:"Name",
-
 class:"
 w-full
 rounded-2xl
-
-bg-white/[0.06]
-
+bg-white/10
 px-4
 py-3
-
 text-white
-
 placeholder-white/30
-
 outline-none
-
 focus:ring-2
-
-focus:ring-violet-500/40
-
-transition
-"
-
-%>
-
-</div>
+focus:ring-violet-500
+" %>
 
 
 
-
-
-
-
-<div>
 
 <%= f.email_field :email,
-
 placeholder:"Email",
-
 class:"
 w-full
 rounded-2xl
-
-bg-white/[0.06]
-
+bg-white/10
 px-4
 py-3
-
 text-white
-
 placeholder-white/30
-
 outline-none
-
 focus:ring-2
-
-focus:ring-violet-500/40
-
-transition
-"
-
-%>
-
-</div>
+focus:ring-violet-500
+" %>
 
 
 
 
-
-
-
-<div>
 
 <%= f.password_field :password,
-
 placeholder:"Password",
-
 class:"
 w-full
 rounded-2xl
-
-bg-white/[0.06]
-
+bg-white/10
 px-4
 py-3
-
 text-white
-
 placeholder-white/30
-
 outline-none
-
 focus:ring-2
-
-focus:ring-violet-500/40
-
-transition
-"
-
-%>
-
-</div>
+focus:ring-violet-500
+" %>
 
 
 
 
-
-
-
-<div>
 
 <%= f.password_field :password_confirmation,
-
 placeholder:"Confirm password",
-
 class:"
 w-full
 rounded-2xl
-
-bg-white/[0.06]
-
+bg-white/10
 px-4
 py-3
-
 text-white
-
 placeholder-white/30
-
 outline-none
-
 focus:ring-2
-
-focus:ring-violet-500/40
-
-transition
-"
-
-%>
-
-</div>
-
-
+focus:ring-violet-500
+" %>
 
 
 
@@ -540,32 +328,17 @@ transition
 
 
 <%= f.submit "Create Account",
-
 class:"
 w-full
-
 py-3
-
 rounded-2xl
-
 bg-gradient-to-r
-
 from-violet-600
 to-fuchsia-600
-
 text-white
-
 font-semibold
-
 cursor-pointer
-
-hover:scale-[1.02]
-
-transition
-"
-
-%>
-
+" %>
 
 
 
@@ -573,10 +346,7 @@ transition
 <% end %>
 
 
-
 </div>
-
-
 
 
 

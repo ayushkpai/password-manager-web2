@@ -415,11 +415,6 @@ document.body.classList.remove(
 }
 
 
-
-window.openAuthCanvas=
-()=>openOffcanvas("authCanvas")
-
-
 window.closeAuthCanvas=
 ()=>closeOffcanvas("authCanvas")
 
@@ -458,60 +453,31 @@ window.closePrivacyOffcanvas=
 
 
 
-/* =========================
- AUTH TABS
-========================= */
+window.showSignIn = function(){
+
+  document.getElementById("signinPanel")
+    ?.classList.remove("hidden")
+
+  document.getElementById("signupPanel")
+    ?.classList.add("hidden")
 
 
-window.showSignIn=function(){
+  document.getElementById("tabGlow")
+    ?.classList.remove("translate-x-full")
 
 
+  document.getElementById("signinTab")
+    ?.classList.add("text-white")
 
-$("signinPanel")
-?.classList.remove("hidden")
-
-
-$("signupPanel")
-?.classList.add("hidden")
+  document.getElementById("signinTab")
+    ?.classList.remove("text-white/50")
 
 
+  document.getElementById("signupTab")
+    ?.classList.remove("text-white")
 
-
-$("tabGlow")
-?.classList.remove(
-"translate-x-full"
-)
-
-
-
-
-
-$("signinTab")
-?.classList.add(
-"text-white"
-)
-
-
-$("signinTab")
-?.classList.remove(
-"text-white/50"
-)
-
-
-
-
-
-$("signupTab")
-?.classList.remove(
-"text-white"
-)
-
-
-$("signupTab")
-?.classList.add(
-"text-white/50"
-)
-
+  document.getElementById("signupTab")
+    ?.classList.add("text-white/50")
 
 }
 
@@ -519,58 +485,35 @@ $("signupTab")
 
 
 
+window.showSignUp = function(){
+
+
+  document.getElementById("signupPanel")
+    ?.classList.remove("hidden")
+
+  document.getElementById("signinPanel")
+    ?.classList.add("hidden")
 
 
 
-window.showSignUp=function(){
+  document.getElementById("tabGlow")
+    ?.classList.add("translate-x-full")
 
 
 
-$("signupPanel")
-?.classList.remove("hidden")
+  document.getElementById("signupTab")
+    ?.classList.add("text-white")
 
-
-$("signinPanel")
-?.classList.add("hidden")
-
-
-
-
-$("tabGlow")
-?.classList.add(
-"translate-x-full"
-)
+  document.getElementById("signupTab")
+    ?.classList.remove("text-white/50")
 
 
 
+  document.getElementById("signinTab")
+    ?.classList.remove("text-white")
 
-
-$("signupTab")
-?.classList.add(
-"text-white"
-)
-
-
-$("signupTab")
-?.classList.remove(
-"text-white/50"
-)
-
-
-
-
-
-$("signinTab")
-?.classList.remove(
-"text-white"
-)
-
-
-$("signinTab")
-?.classList.add(
-"text-white/50"
-)
-
+  document.getElementById("signinTab")
+    ?.classList.add("text-white/50")
 
 }
 
@@ -764,3 +707,114 @@ remove.value="1"
 
 
 })
+
+/* =========================
+   HOMEPAGE AUTH BUTTONS
+========================= */
+
+
+window.openAuthCanvas = function(){
+
+  const canvas = document.getElementById("authCanvas")
+
+  if(canvas){
+
+    canvas.classList.remove(
+      "translate-x-full"
+    )
+
+  }
+
+
+  document.body.classList.add(
+    "overflow-hidden"
+  )
+
+}
+
+
+
+
+
+window.closeAuthCanvas = function(){
+
+  const canvas = document.getElementById("authCanvas")
+
+  if(canvas){
+
+    canvas.classList.add(
+      "translate-x-full"
+    )
+
+  }
+
+
+  document.body.classList.remove(
+    "overflow-hidden"
+  )
+
+}
+
+
+
+
+
+
+window.showSignIn=function(){
+
+
+const signin =
+document.getElementById("signinPanel")
+
+
+const signup =
+document.getElementById("signupPanel")
+
+
+
+signin?.classList.remove("hidden")
+
+signup?.classList.add("hidden")
+
+
+
+document
+.getElementById("tabGlow")
+?.classList.remove(
+"translate-x-full"
+)
+
+
+
+}
+
+
+
+
+
+window.showSignUp=function(){
+
+
+const signin =
+document.getElementById("signinPanel")
+
+
+const signup =
+document.getElementById("signupPanel")
+
+
+
+signup?.classList.remove("hidden")
+
+signin?.classList.add("hidden")
+
+
+
+document
+.getElementById("tabGlow")
+?.classList.add(
+"translate-x-full"
+)
+
+
+}
