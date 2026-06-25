@@ -216,41 +216,21 @@ text-white/60
 
 
 <%= f.collection_select :vault_id,
-
-Vault.order(:name),
-
-:id,
-:name,
-
-{prompt:"Choose vault"},
-
-class:"
-w-full
-
-rounded-2xl
-
-bg-white/[0.06]
-
-px-4
-py-3
-
-text-white
-
-border-0
-
-outline-none
-
-ring-0
-
-focus:ring-2
-
-focus:ring-violet-500/40
-
-transition
-
-appearance-none
-"
-
+    current_user.vaults.order(:name),
+    :id,
+    :name,
+    { prompt: "Select Vault" },
+    class: "
+      w-full
+      rounded-2xl
+      bg-white/[0.06]
+      px-4 py-3
+      text-white
+      border border-white/10
+      outline-none
+      focus:ring-2
+      focus:ring-violet-500/40
+    "
 %>
 
 

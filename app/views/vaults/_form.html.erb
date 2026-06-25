@@ -1,167 +1,213 @@
-<%= form_with(
-  model: vault,
-  class:"space-y-5"
-) do |f| %>
+<%= form_with model: vault,
+class:"space-y-6" do |f| %>
 
+  <% if vault.errors.any? %>
 
-<% if vault.errors.any? %>
+    <div class="
+      rounded-2xl
+      bg-red-500/10
+      border border-red-500/20
+      p-4
+      text-red-300
+    ">
 
-<div class="
-rounded-2xl
-bg-red-500/10
-border border-red-500/20
-p-4
-text-red-300
-">
+      <ul class="list-disc ml-5 space-y-1">
 
-<ul class="list-disc ml-5 text-sm">
+        <% vault.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
 
-<% vault.errors.each do |error| %>
+      </ul>
 
-<li>
-<%= error.full_message %>
-</li>
+    </div>
 
-<% end %>
+  <% end %>
 
-</ul>
 
-</div>
 
-<% end %>
+  <!-- NAME -->
 
+  <div>
 
+    <label class="
+      block
+      mb-2
+      text-sm
+      text-white/50
+    ">
+      Vault Name
+    </label>
 
+    <%= f.text_field :name,
+      placeholder:"Personal Vault",
+      class:"
+        w-full
+        rounded-2xl
 
+        bg-white/[0.06]
 
-<!-- VAULT NAME -->
+        border
+        border-white/10
 
-<div>
+        px-4
+        py-3
 
-<%= f.label :name,
+        text-white
+        placeholder-white/30
 
-class:"
-block
-mb-2
-text-sm
-text-white/50
-"
+        outline-none
 
-%>
+        focus:ring-2
+        focus:ring-violet-500/40
 
+        transition
+      "
+    %>
 
+  </div>
 
-<%= f.text_field :name,
 
-placeholder:"Vault name",
 
-class:"
-w-full
+  <!-- ICON UPLOAD -->
 
-rounded-2xl
+  <div>
 
-bg-white/[0.06]
+    <label class="
+      block
+      mb-2
+      text-sm
+      text-white/50
+    ">
+      Upload Icon
+    </label>
 
-px-4
-py-3
+    <div class="
+      rounded-2xl
+      bg-white/6
+      border
+      border-white/10
+      px-4
+      py-3
+    ">
 
-text-white
+      <%= f.file_field :icon,
+        class:"
+          w-full
+          text-white
 
-placeholder-white/30
+          file:mr-4
+          file:px-4
+          file:py-2
 
-border
-border-transparent
+          file:rounded-xl
+          file:border-0
 
-outline-none
+          file:bg-violet-600
+          file:text-white
 
-focus:border-violet-500/40
+          file:cursor-pointer
+          file:hover:bg-violet-500
+        "
+      %>
 
-focus:ring-2
+    </div>
 
-focus:ring-violet-500/20
+  </div>
 
-transition
-"
 
-%>
 
+  <!-- CURRENT ICON -->
 
-</div>
+  <% if vault.icon.attached? %>
 
+    <div class="
+      rounded-2xl
+      bg-white/6
+      border
+      border-white/10
+      p-4
+    ">
 
+      <p class="
+        text-sm
+        text-white/50
+        mb-3
+      ">
+        Current Icon
+      </p>
 
-<div>
+      <div class="
+        flex
+        items-center
+        gap-4
+      ">
 
-<p class="
-text-sm
-text-white/50
-mb-3
-">
-Vault icon
-</p>
+        <%= image_tag vault.icon,
+          class:"
+            h-20
+            w-20
+            rounded-2xl
+            object-cover
+            border
+            border-white/10
+          "
+        %>
 
+        <label class="
+          flex
+          items-center
+          gap-2
 
-<%= f.file_field :icon,
-accept:"image/*",
-class:"
-w-full
-rounded-2xl
-bg-white/[0.06]
-px-4
-py-3
-text-white
-file:bg-violet-600
-file:text-white
-file:border-0
-file:rounded-xl
-file:px-3
-file:py-2
-"
-%>
+          text-red-300
+          text-sm
 
+          cursor-pointer
+        ">
 
-</div>
+          <%= check_box_tag :remove_icon,
+            "1",
+            false
+          %>
 
+          Remove uploaded icon
 
+        </label>
 
-<!-- BUTTON -->
+      </div>
 
+    </div>
 
-<%= f.submit "Save Vault",
+  <% end %>
 
-class:"
-w-full
 
-py-3
 
-rounded-2xl
+  <!-- SUBMIT -->
 
-bg-gradient-to-r
+  <%= f.submit "Save Vault",
+    class:"
+      w-full
 
-from-violet-600
+      py-3
 
-to-fuchsia-600
+      rounded-2xl
 
-text-white
+      bg-gradient-to-r
+      from-violet-600
+      to-fuchsia-600
 
-font-semibold
+      text-white
+      font-semibold
 
-shadow-lg
+      shadow-lg
+      shadow-violet-500/20
 
-shadow-violet-500/20
+      hover:scale-[1.02]
+      hover:opacity-90
 
-hover:scale-[1.02]
+      transition
 
-hover:opacity-90
-
-transition
-
-cursor-pointer
-"
-
-%>
-
-
-
+      cursor-pointer
+    "
+  %>
 
 <% end %>

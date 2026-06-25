@@ -1,68 +1,396 @@
-<div id="helpOffcanvas"
-  class="fixed top-0 right-0
-z-50
-h-screen
-w-full max-w-md
+<div
+  id="helpOffcanvas"
+  class="
+    fixed
+    top-0
+    right-0
 
-translate-x-full
-transition-transform
+    z-50
 
-bg-zinc-950/90
-backdrop-blur-2xl
+    h-screen
+    w-full
+    max-w-md
 
-border-l border-white/10
+    translate-x-full
 
-overflow-y-auto
-">
+    transition-transform
+    duration-300
+    ease-in-out
 
-  <div class="flex items-center justify-between p-5 border-b border-white/20">
-    <h5 class="text-xl font-semibold text-white">How to use</h5>
+    bg-zinc-950/90
+    backdrop-blur-2xl
+
+    border-l
+    border-white/10
+
+    shadow-2xl
+
+    overflow-y-auto
+  "
+>
+
+
+  <!-- HEADER -->
+
+  <div
+    class="
+      flex
+      items-center
+      justify-between
+
+      p-6
+
+      border-b
+      border-white/10
+    "
+  >
+
+
+    <div>
+
+      <h2
+        class="
+          text-xl
+          font-semibold
+          text-white
+        "
+      >
+        How to use
+      </h2>
+
+
+      <p
+        class="
+          text-sm
+          text-zinc-400
+        "
+      >
+        Learn the basics
+      </p>
+
+    </div>
+
+
+
 
     <button
       type="button"
       onclick="closeHelpOffcanvas()"
-      class="text-white hover:text-gray-300 text-2xl leading-none">
+      class="
+        h-10
+        w-10
+
+        rounded-full
+
+        bg-white/10
+
+        text-white
+        text-2xl
+
+        hover:bg-white/20
+        hover:text-white
+
+        transition
+
+        flex
+        items-center
+        justify-center
+      "
+    >
       &times;
     </button>
-  </div>
 
-  <div class="p-5 space-y-5 text-white">
-
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">🔑 Add Password</h6>
-      <p class="text-sm text-gray-200">
-        Click <b>Add Password</b> in the sidebar to store a new login securely
-        Fill in the website, username, and password, then save it
-      </p>
-    </div>
-
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">📋 Copy Password</h6>
-      <p class="text-sm text-gray-200">
-        Each saved password has a copy button to instantly copy it to your clipboard
-      </p>
-    </div>
-
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">🔍 Search</h6>
-      <p class="text-sm text-gray-200">
-        Use the search bar to quickly find saved accounts by website or username
-      </p>
-    </div>
-
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">⚙️ Settings</h6>
-      <p class="text-sm text-gray-200">
-        Manage your account settings like email and preferences from the Settings page
-      </p>
-    </div>
-
-    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
-      <h6 class="font-semibold text-lg mb-2">🚪 Logout</h6>
-      <p class="text-sm text-gray-200">
-        Click the Sign Out button to securely log out
-      </p>
-    </div>
 
   </div>
+
+
+
+
+
+
+  <!-- CONTENT -->
+
+  <div class="p-6 pt-8 space-y-4">
+
+
+
+    <!-- ADD PASSWORD -->
+
+    <div
+      class="
+        rounded-2xl
+
+        bg-white/10
+        backdrop-blur-xl
+
+        border
+        border-white/10
+
+        p-4
+      "
+    >
+
+      <h3
+        class="
+          text-white
+          font-semibold
+          mb-2
+        "
+      >
+        🔑 Add Password
+      </h3>
+
+
+      <p
+        class="
+          text-sm
+          text-zinc-300
+        "
+      >
+        Create a new secure entry from Add Password.
+        Store website, username and password safely.
+      </p>
+
+
+    </div>
+
+
+
+
+
+
+    <!-- COPY -->
+
+
+    <div
+      class="
+        rounded-2xl
+
+        bg-white/10
+        backdrop-blur-xl
+
+        border
+        border-white/10
+
+        p-4
+      "
+    >
+
+      <h3
+        class="
+          text-white
+          font-semibold
+          mb-2
+        "
+      >
+        📋 Copy Password
+      </h3>
+
+
+      <p
+        class="
+          text-sm
+          text-zinc-300
+        "
+      >
+        Use the copy button to copy a password directly
+        to your clipboard.
+      </p>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- SEARCH -->
+
+
+    <div
+      class="
+        rounded-2xl
+
+        bg-white/10
+        backdrop-blur-xl
+
+        border
+        border-white/10
+
+        p-4
+      "
+    >
+
+      <h3
+        class="
+          text-white
+          font-semibold
+          mb-2
+        "
+      >
+        🔍 Search
+      </h3>
+
+
+      <p
+        class="
+          text-sm
+          text-zinc-300
+        "
+      >
+        Quickly find saved passwords using the search bar.
+      </p>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- VAULT -->
+
+
+    <div
+      class="
+        rounded-2xl
+
+        bg-white/10
+        backdrop-blur-xl
+
+        border
+        border-white/10
+
+        p-4
+      "
+    >
+
+      <h3
+        class="
+          text-white
+          font-semibold
+          mb-2
+        "
+      >
+        🔐 Vaults
+      </h3>
+
+
+      <p
+        class="
+          text-sm
+          text-zinc-300
+        "
+      >
+        Organize passwords into separate vaults
+        for easier management.
+      </p>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- SETTINGS -->
+
+
+    <div
+      class="
+        rounded-2xl
+
+        bg-white/10
+        backdrop-blur-xl
+
+        border
+        border-white/10
+
+        p-4
+      "
+    >
+
+      <h3
+        class="
+          text-white
+          font-semibold
+          mb-2
+        "
+      >
+        ⚙️ Settings
+      </h3>
+
+
+      <p
+        class="
+          text-sm
+          text-zinc-300
+        "
+      >
+        Change profile details, avatar and security options.
+      </p>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- LOGOUT -->
+
+
+    <div
+      class="
+        rounded-2xl
+
+        bg-white/10
+        backdrop-blur-xl
+
+        border
+        border-white/10
+
+        p-4
+      "
+    >
+
+      <h3
+        class="
+          text-white
+          font-semibold
+          mb-2
+        "
+      >
+        🚪 Logout
+      </h3>
+
+
+      <p
+        class="
+          text-sm
+          text-zinc-300
+        "
+      >
+        Logout when you finish using the vault.
+      </p>
+
+
+    </div>
+
+
+
+
+
+
+  </div>
+
+
 </div>

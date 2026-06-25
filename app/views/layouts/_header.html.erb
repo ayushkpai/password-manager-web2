@@ -1,9 +1,12 @@
-<header class="
-fixed top-0 left-0 right-0 z-50
+<header
+class="
+fixed top-0 left-0 right-0
+z-50
 px-4 pt-3
 ">
 
-<div class="
+<div
+class="
 max-w-7xl mx-auto
 h-16
 rounded-3xl
@@ -18,11 +21,11 @@ px-5
 
 <!-- LOGO -->
 
-<%= link_to(root_path,
-class:"flex items-center gap-3") do %>
+<%= link_to root_path,
+class:"flex items-center gap-3" do %>
 
-
-<div class="
+<div
+class="
 h-10
 w-10
 rounded-xl
@@ -35,33 +38,20 @@ justify-center
 ">
 
 <%= image_tag "logo.png",
-class:"h-6 w-6"
-%>
+class:"h-6 w-6" %>
 
 </div>
 
 
 <div>
 
-<p class="
-text-white
-font-semibold
-">
-
+<p class="text-white font-semibold">
 First Password
-
 </p>
 
-
-<p class="
-text-xs
-text-white/40
-">
-
+<p class="text-xs text-white/40">
 Personal Vault
-
 </p>
-
 
 </div>
 
@@ -72,21 +62,18 @@ Personal Vault
 
 
 
-
-
 <% if current_user %>
 
 
+<div class="hidden md:block">
 <%= render "header/navigation" %>
+</div>
 
 
 
 
-<div class="
-flex
-items-center
-gap-3
-">
+
+<div class="flex items-center gap-3">
 
 
 <%= render "header/dropdown" %>
@@ -110,9 +97,7 @@ rounded-2xl
 bg-white/10
 border border-white/10
 overflow-hidden
-flex
-items-center
-justify-center
+flex items-center justify-center
 hover:bg-white/20
 transition
 ">
@@ -122,13 +107,11 @@ transition
 
 
 <%= image_tag current_user.avatar_image,
-
 class:"
 h-full
 w-full
 object-cover
 "
-
 %>
 
 
@@ -136,14 +119,12 @@ object-cover
 
 
 <%= image_tag(
-
-"https://api.dicebear.com/9.x/icons/svg?seed=#{current_user.avatar || 'key'}",
-
+"https://api.dicebear.com/9.x/icons/svg?seed=#{current_user.id}",
 class:"
-h-8
-w-8
+h-full
+w-full
+object-cover
 "
-
 ) %>
 
 
@@ -151,6 +132,7 @@ w-8
 
 
 </button>
+
 
 
 
@@ -179,14 +161,16 @@ overflow-hidden
 ">
 
 
-<div class="
+<div
+class="
 p-4
 border-b
 border-white/10
 ">
 
 
-<div class="
+<div
+class="
 flex
 items-center
 gap-3
@@ -197,14 +181,12 @@ gap-3
 
 
 <%= image_tag current_user.avatar_image,
-
 class:"
-h-10
-w-10
+h-11
+w-11
 rounded-xl
 object-cover
 "
-
 %>
 
 
@@ -212,21 +194,18 @@ object-cover
 
 
 <%= image_tag(
-
-"https://api.dicebear.com/9.x/icons/svg?seed=#{current_user.avatar || 'key'}",
-
+"https://api.dicebear.com/9.x/icons/svg?seed=#{current_user.id}",
 class:"
-h-10
-w-10
+h-11
+w-11
 rounded-xl
-bg-white/10
-p-2
 "
-
 ) %>
 
 
 <% end %>
+
+
 
 
 
@@ -243,6 +222,7 @@ font-semibold
 </p>
 
 
+
 <p class="
 text-xs
 text-white/40
@@ -253,8 +233,6 @@ text-white/40
 </p>
 
 
-</div>
-
 
 </div>
 
@@ -262,13 +240,17 @@ text-white/40
 </div>
 
 
+</div>
 
 
 
 
 
-<%= link_to(edit_settings_path,
 
+
+
+
+<%= link_to edit_settings_path,
 class:"
 block
 px-4
@@ -276,11 +258,9 @@ py-3
 text-white
 hover:bg-white/10
 transition
-") do %>
-
+" do %>
 
 ⚙️ Settings
-
 
 <% end %>
 
@@ -290,31 +270,20 @@ transition
 
 
 
-
-
-<%= button_to(logout_path,
-
+<%= button_to logout_path,
 method: :delete,
-
 class:"
 w-full
 text-left
-") do %>
-
-
-<div class="
 px-4
 py-3
 text-red-300
 hover:bg-red-500/10
 transition
-">
+" do %>
 
 
 🚪 Logout
-
-
-</div>
 
 
 <% end %>
@@ -323,10 +292,6 @@ transition
 
 
 
-</div>
-
-
-
 
 
 </div>
@@ -338,6 +303,8 @@ transition
 
 </div>
 
+
+</div>
 
 
 
@@ -356,6 +323,5 @@ transition
 
 
 </div>
-
 
 </header>

@@ -27,8 +27,12 @@ class VaultsController < ApplicationController
   end
 
   def update
+    @vault = current_user.vaults.find(params[:id])
+
+    @vault.icon.purge if params[:remove_icon] == "1"
+
     if @vault.update(vault_params)
-      redirect_to @vault, notice: "Vault updated", status: :see_other
+      redirect_to @vault, notice: "Vault updated"
     else
       render :edit, status: :unprocessable_entity
     end
