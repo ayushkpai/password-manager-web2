@@ -21,7 +21,15 @@ def create
   end
 end
 
+def update
+  @user = current_user
 
+  if @user.update(user_params)
+    redirect_to root_path, notice: "Profile updated"
+  else
+    render :edit
+  end
+end
 
 private
 

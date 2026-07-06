@@ -1,585 +1,108 @@
-<div class="min-h-screen p-6 bg-[#070b12]">
+<div class="max-w-2xl mx-auto mt-24 px-6">
+  <div class="rounded-3xl border border-white/10 bg-zinc-900/90 shadow-2xl overflow-hidden">
 
-<div class="max-w-xl mx-auto">
+    <!-- Header -->
+    <div class="border-b border-white/10 px-8 py-6">
+      <h1 class="text-2xl font-bold text-white">
+        Profile Settings
+      </h1>
+      <p class="mt-1 text-sm text-zinc-400">
+        Manage your profile information and avatar.
+      </p>
+    </div>
 
+    <%= form_with model: current_user,
+                  url: settings_path,
+                  method: :patch,
+                  html: { multipart: true } do |f| %>
 
-<div class="
-rounded-3xl
-bg-white/5
-backdrop-blur-2xl
-border border-white/10
-shadow-2xl
-p-7
-">
+      <div class="p-8">
 
+        <!-- Avatar -->
+        <div class="flex flex-col items-center">
 
-<h1 class="
-text-2xl
-font-semibold
-text-white
-mb-2
-">
-Settings
-</h1>
+          <div class="relative group">
 
+            <%= avatar_for(
+                  current_user,
+                  classes: "h-28 w-28 rounded-3xl object-cover border-4 border-violet-500/30 shadow-xl"
+                ) %>
 
-<p class="
-text-sm
-text-white/40
-mb-8
-">
-Manage your account and security
-</p>
+            <label
+              for="user_avatar_image"
+              class="absolute inset-0 rounded-3xl bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center cursor-pointer">
 
+              <span class="text-white text-sm font-medium">
+                Change
+              </span>
 
+            </label>
 
+          </div>
 
+          <div class="mt-5">
 
-<% if @user.errors.any? %>
+            <%= f.file_field :avatar_image,
+                id: "user_avatar_image",
+                class: "hidden" %>
 
-<div class="
-rounded-2xl
-bg-red-500/10
-border border-red-500/20
-p-4
-text-red-300
-mb-6
-">
+            <label
+              for="user_avatar_image"
+              class="inline-flex cursor-pointer items-center rounded-xl border border-violet-500 bg-violet-600 px-5 py-2 text-sm font-medium text-white hover:bg-violet-500 transition">
 
-<ul class="list-disc ml-5 text-sm">
+              Upload New Avatar
 
-<% @user.errors.each do |error| %>
+            </label>
 
-<li>
-<%= error.full_message %>
-</li>
+            <p class="mt-2 text-center text-xs text-zinc-500">
+              PNG, JPG or WEBP • Max 5 MB
+            </p>
 
-<% end %>
+          </div>
 
-</ul>
+        </div>
 
-</div>
+        <!-- Form -->
+        <div class="mt-10 space-y-6">
 
-<% end %>
+          <div>
+            <%= f.label :name,
+                class: "mb-2 block text-sm font-medium text-zinc-300" %>
 
+            <%= f.text_field :name,
+                placeholder: "Enter your full name",
+                class: "w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-white placeholder:text-zinc-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 outline-none transition" %>
+          </div>
 
+          <div>
+            <%= f.label :email,
+                class: "mb-2 block text-sm font-medium text-zinc-300" %>
 
+            <%= f.email_field :email,
+                placeholder: "Enter your email",
+                class: "w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-white placeholder:text-zinc-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 outline-none transition" %>
+          </div>
 
+        </div>
 
+        <!-- Divider -->
+        <div class="my-10 border-t border-white/10"></div>
 
+        <!-- Actions -->
+        <div class="flex items-center justify-between">
 
-<%= form_with(
-model:@user,
-url:settings_path,
-method: :patch,
-class:"space-y-6"
-) do |f| %>
+          <div class="text-sm text-zinc-500">
+            Changes will be saved immediately.
+          </div>
 
+          <%= f.submit "Save Changes",
+              class: "rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-8 py-3 font-semibold text-white shadow-lg transition hover:scale-105 hover:from-violet-500 hover:to-fuchsia-500 active:scale-95" %>
 
+        </div>
 
+      </div>
 
+    <% end %>
 
-
-
-
-
-<!-- NAME -->
-
-
-<div>
-
-<label class="
-block
-mb-2
-text-sm
-text-white/50
-">
-Name
-</label>
-
-
-<%= f.text_field :name,
-
-placeholder:"Your name",
-
-class:"
-w-full
-rounded-2xl
-bg-white/[0.06]
-px-4
-py-3
-text-white
-placeholder-white/30
-outline-none
-focus:ring-2
-focus:ring-violet-500/30
-transition
-"
-
-%>
-
-</div>
-
-
-
-
-
-
-
-
-<!-- EMAIL -->
-
-
-<div>
-
-<label class="
-block
-mb-2
-text-sm
-text-white/50
-">
-Email
-</label>
-
-
-
-<%= f.email_field :email,
-
-placeholder:"Email",
-
-class:"
-w-full
-rounded-2xl
-bg-white/[0.06]
-px-4
-py-3
-text-white
-placeholder-white/30
-outline-none
-focus:ring-2
-focus:ring-violet-500/30
-transition
-"
-
-%>
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- PROFILE IMAGE -->
-
-<div>
-
-<p class="
-text-sm
-text-white/50
-mb-3
-">
-Profile image
-</p>
-
-
-
-<% if current_user.avatar_image.attached? %>
-
-<%= image_tag current_user.avatar_image,
-
-class:"
-h-24
-w-24
-rounded-3xl
-object-cover
-mb-4
-border
-border-white/10
-"
-
-%>
-
-
-<% else %>
-
-
-<%= image_tag(
-
-"https://api.dicebear.com/9.x/icons/svg?seed=#{current_user.avatar || 'key'}",
-
-class:"
-h-24
-w-24
-rounded-3xl
-bg-white/10
-p-4
-mb-4
-"
-
-) %>
-
-
-<% end %>
-
-
-
-
-
-<!-- UPLOAD -->
-
-
-<%= f.file_field :avatar_image,
-
-accept:"image/*",
-
-class:"
-w-full
-rounded-2xl
-bg-white/[0.06]
-px-4
-py-3
-text-white
-
-file:bg-violet-600
-file:text-white
-file:border-0
-file:rounded-xl
-file:px-3
-file:py-2
-
-"
-
-%>
-
-
-
-</div>
-
-
-
-
-
-
-
-<!-- DICEBEAR -->
-
-
-<div>
-
-
-<p class="
-text-sm
-text-white/50
-mb-3
-">
-Choose avatar
-</p>
-
-
-
-<%= hidden_field_tag(
-"remove_avatar_image",
-"0",
-id:"remove_avatar_image"
-) %>
-
-
-
-
-
-<div class="
-grid
-grid-cols-5
-gap-3
-">
-
-
-
-<%
-
-avatars=[
-"key",
-"lock",
-"shield",
-"ghost",
-"cat",
-"dog",
-"fox",
-"wolf",
-"robot",
-"ninja",
-"rocket",
-"star"
-]
-
-%>
-
-
-
-
-<% avatars.each do |avatar| %>
-
-
-<label class="cursor-pointer">
-
-
-<%= f.radio_button :avatar,
-
-avatar,
-
-checked: current_user.avatar == avatar,
-
-class:"hidden peer avatar-choice"
-
-%>
-
-
-
-<div class="
-h-14
-w-14
-rounded-2xl
-bg-white/10
-border
-border-white/10
-
-flex
-items-center
-justify-center
-
-hover:bg-white/20
-
-peer-checked:border-violet-500
-peer-checked:bg-violet-500/20
-
-transition
-">
-
-
-<%= image_tag(
-
-"https://api.dicebear.com/9.x/icons/svg?seed=#{avatar}",
-
-class:"
-h-9
-w-9
-"
-
-) %>
-
-
-</div>
-
-
-
-</label>
-
-
-<% end %>
-
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- PASSWORD -->
-
-
-<div>
-
-
-<label class="
-block
-mb-2
-text-sm
-text-white/50
-">
-New password
-</label>
-
-
-
-<%= f.password_field :password,
-
-placeholder:"Optional",
-
-class:"
-w-full
-rounded-2xl
-bg-white/[0.06]
-px-4
-py-3
-text-white
-outline-none
-focus:ring-2
-focus:ring-violet-500/30
-"
-
-%>
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- CONFIRM -->
-
-
-<div>
-
-
-<label class="
-block
-mb-2
-text-sm
-text-white/50
-">
-Confirm password
-</label>
-
-
-
-<%= f.password_field :password_confirmation,
-
-placeholder:"Confirm",
-
-class:"
-w-full
-rounded-2xl
-bg-white/[0.06]
-px-4
-py-3
-text-white
-outline-none
-focus:ring-2
-focus:ring-violet-500/30
-"
-
-%>
-
-
-</div>
-
-
-
-
-
-
-
-<!-- SAVE -->
-
-
-<%= f.submit "Save Changes",
-
-class:"
-w-full
-py-3
-rounded-2xl
-bg-gradient-to-r
-from-violet-600
-to-fuchsia-600
-text-white
-font-semibold
-hover:scale-[1.02]
-transition
-cursor-pointer
-"
-
-%>
-
-
-
-<% end %>
-
-
-
-
-
-
-
-
-
-<!-- DELETE -->
-
-
-<div class="
-mt-8
-pt-6
-border-t
-border-white/10
-">
-
-
-<p class="
-text-sm
-text-white/40
-mb-3
-">
-Danger zone
-</p>
-
-
-
-<%= button_to(
-
-settings_path,
-
-method: :delete,
-
-data:{
-turbo_confirm:"Are you sure"
-},
-
-class:"
-w-full
-py-3
-rounded-2xl
-bg-red-500/10
-border border-red-500/20
-text-red-300
-hover:bg-red-500/20
-transition
-cursor-pointer
-"
-
-) do %>
-
-Delete account
-
-<% end %>
-
-
-</div>
-
-
-
-
-
-
-
-</div>
-
-</div>
-
+  </div>
 </div>
