@@ -8,9 +8,13 @@ class PasswordsController < ApplicationController
 
 
   def new
-    @password = current_user.passwords.new
+    if current_user.vaults.any?
+      @password = current_user.passwords.new
+    else
+      redirect_to new_vault_path,
+      alert: "You dont have any vaults"
+    end
   end
-
 
   def edit
   end
